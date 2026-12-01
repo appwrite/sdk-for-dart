@@ -115,7 +115,6 @@ enum ProjectKeyScopes {
   reviewsWrite(value: "reviews.write"),
   presencesRead(value: "presences.read"),
   presencesWrite(value: "presences.write"),
-  videosPlay(value: "videos.play"),
   videosRead(value: "videos.read"),
   videosWrite(value: "videos.write"),
   dedicatedDatabasesExecute(value: "dedicatedDatabases.execute"),

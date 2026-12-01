@@ -77,6 +77,9 @@ class Video implements Model {
   /// Why the timeline job failed. Empty unless `timelineStatus` is `error`.
   final String timelineError;
 
+  /// Ready renditions of the video, lowest resolution first.
+  final List<VideoRendition> renditions;
+
   Video({
     required this.$id,
     required this.$createdAt,
@@ -103,6 +106,7 @@ class Video implements Model {
     required this.audioSampleRate,
     required this.timelineStatus,
     required this.timelineError,
+    required this.renditions,
   });
   factory Video.fromMap(
     Map<String, dynamic> map,
@@ -133,6 +137,7 @@ class Video implements Model {
       'audioSampleRate': 0,
       'timelineStatus': "pending",
       'timelineError': "",
+      'renditions': [],
       ...map,
     };
 
@@ -164,6 +169,9 @@ class Video implements Model {
         (e) => e.value == map['timelineStatus'],
       ),
       timelineError: map['timelineError'].toString(),
+      renditions: List<VideoRendition>.from(
+        map['renditions'].map((p) => VideoRendition.fromMap(p)),
+      ),
     );
   }
 
@@ -195,6 +203,7 @@ class Video implements Model {
       "audioSampleRate": audioSampleRate,
       "timelineStatus": timelineStatus.value,
       "timelineError": timelineError,
+      "renditions": renditions.map((p) => p.toMap()).toList(),
     };
   }
 }

@@ -32,6 +32,7 @@ void main() {
         timelineStatus: VideoTimelineStatus.pending,
         timelineError:
             "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+        renditions: [],
       );
 
       final map = model.toMap();
@@ -65,6 +66,7 @@ void main() {
         result.timelineError,
         "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
       );
+      expect(result.renditions, []);
     });
   });
 }

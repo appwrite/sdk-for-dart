@@ -137,6 +137,7 @@ void main() {
         'timelineStatus': "ready",
         'timelineError':
             "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+        'renditions': [],
       };
 
       when(
@@ -233,6 +234,7 @@ void main() {
         'timelineStatus': "ready",
         'timelineError':
             "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+        'renditions': [],
       };
 
       when(
@@ -289,6 +291,7 @@ void main() {
         'timelineStatus': "ready",
         'timelineError':
             "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+        'renditions': [],
       };
 
       when(
