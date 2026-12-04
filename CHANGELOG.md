@@ -1,5 +1,10 @@
 # Change Log
 
+## 32.0.0
+
+* Breaking: Replaced `userId` with `tokenId` on `createSession` and `updateRecoveryOTP`; pass the token's `$id`
+* Updated: Token creation docs no longer say the response reveals an existing account's ID
+
 ## 31.8.0
 
 * Removed: `ProjectKeyScopes.videosPlay`; video playback is covered by the `videos.read` scope
