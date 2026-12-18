@@ -20,6 +20,9 @@ class BillingLimits implements Model {
   /// Image transformations limit
   final int? imageTransformations;
 
+  /// Code review credits limit
+  final int? reviewCredits;
+
   /// Auth phone limit
   final int? authPhone;
 
@@ -33,6 +36,7 @@ class BillingLimits implements Model {
     this.executions,
     this.GBHours,
     this.imageTransformations,
+    this.reviewCredits,
     this.authPhone,
     this.budgetLimit,
   });
@@ -46,6 +50,7 @@ class BillingLimits implements Model {
       executions: map['executions'],
       GBHours: map['GBHours'],
       imageTransformations: map['imageTransformations'],
+      reviewCredits: map['reviewCredits'],
       authPhone: map['authPhone'],
       budgetLimit: map['budgetLimit'],
     );
@@ -60,6 +65,7 @@ class BillingLimits implements Model {
       "executions": executions,
       "GBHours": GBHours,
       "imageTransformations": imageTransformations,
+      "reviewCredits": reviewCredits,
       "authPhone": authPhone,
       "budgetLimit": budgetLimit,
     };

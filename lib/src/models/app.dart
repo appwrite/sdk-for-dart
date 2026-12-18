@@ -77,6 +77,9 @@ class App implements Model {
   /// URL users are redirected to after creating or updating an installation of this application. Empty for no redirect.
   final String installationRedirectUrl;
 
+  /// Number of teams that have installed this application plus users that have authorized it.
+  final int installs;
+
   /// List of application secrets.
   final List<AppSecret> secrets;
 
@@ -106,6 +109,7 @@ class App implements Model {
     required this.userId,
     required this.installationScopes,
     required this.installationRedirectUrl,
+    required this.installs,
     required this.secrets,
   });
   factory App.fromMap(
@@ -137,6 +141,7 @@ class App implements Model {
       'userId': "",
       'installationScopes': [],
       'installationRedirectUrl': "",
+      'installs': 0,
       'secrets': [],
       ...map,
     };
@@ -167,6 +172,7 @@ class App implements Model {
       userId: map['userId'].toString(),
       installationScopes: List.from(map['installationScopes'] ?? []),
       installationRedirectUrl: map['installationRedirectUrl'].toString(),
+      installs: map['installs'],
       secrets: List<AppSecret>.from(
         map['secrets'].map((p) => AppSecret.fromMap(p)),
       ),
@@ -201,6 +207,7 @@ class App implements Model {
       "userId": userId,
       "installationScopes": installationScopes,
       "installationRedirectUrl": installationRedirectUrl,
+      "installs": installs,
       "secrets": secrets.map((p) => p.toMap()).toList(),
     };
   }

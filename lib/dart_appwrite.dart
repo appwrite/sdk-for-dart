@@ -1,6 +1,6 @@
 /// Appwrite Dart SDK
 ///
-/// This SDK targets Appwrite server version 2.7.x as shipped on Appwrite Cloud.
+/// This SDK targets Appwrite server version 2.8.x as shipped on Appwrite Cloud.
 /// Self-hosted releases can lag behind Cloud — if you run an older self-hosted
 /// build, use a matching older SDK from
 /// [previous releases](https://github.com/appwrite/sdk-for-dart/releases)
@@ -23,6 +23,7 @@ import 'enums.dart' as enums;
 export 'src/response.dart';
 export 'src/client.dart';
 export 'src/exception.dart';
+export 'src/stream_event.dart';
 export 'src/input_file.dart';
 export 'src/upload_progress.dart';
 
@@ -47,6 +48,7 @@ part 'services/embeddings.dart';
 part 'services/functions.dart';
 part 'services/graphql.dart';
 part 'services/locale.dart';
+part 'services/logs.dart';
 part 'services/messaging.dart';
 part 'services/migrations.dart';
 part 'services/mongo.dart';
@@ -59,6 +61,7 @@ part 'services/presences.dart';
 part 'services/project.dart';
 part 'services/proxy.dart';
 part 'services/advisor.dart';
+part 'services/sandboxes.dart';
 part 'services/sites.dart';
 part 'services/storage.dart';
 part 'services/tables_db.dart';
@@ -70,9 +73,10 @@ part 'services/videos.dart';
 part 'services/waf.dart';
 part 'services/webhooks.dart';
 
-String _encodePath(String value) {
-  if (value == '.' || value == '..') {
+String _encodePath(Object value) {
+  final segment = value.toString();
+  if (segment == '.' || segment == '..') {
     throw AppwriteException('Path parameter cannot be "." or ".."');
   }
-  return Uri.encodeComponent(value);
+  return Uri.encodeComponent(segment);
 }

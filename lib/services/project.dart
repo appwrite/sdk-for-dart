@@ -1020,6 +1020,36 @@ class Project extends Service {
     return models.OAuth2Autodesk.fromMap(res.data);
   }
 
+  /// Update the project OAuth2 Bird configuration.
+  Future<models.OAuth2Bird> updateOAuth2Bird({
+    String? clientId,
+    String? clientSecret,
+    bool? enabled,
+  }) async {
+    final String apiPath = '/project/oauth2/bird';
+
+    final Map<String, dynamic> apiParams = {
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (enabled != null) 'enabled': enabled,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.patch,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.OAuth2Bird.fromMap(res.data);
+  }
+
   /// Update the project OAuth2 Bitbucket configuration.
   Future<models.OAuth2Bitbucket> updateOAuth2Bitbucket({
     String? key,
@@ -1108,6 +1138,38 @@ class Project extends Service {
     );
 
     return models.OAuth2Box.fromMap(res.data);
+  }
+
+  /// Update the project OAuth2 Clerk configuration.
+  Future<models.OAuth2Clerk> updateOAuth2Clerk({
+    String? clientId,
+    String? clientSecret,
+    String? endpoint,
+    bool? enabled,
+  }) async {
+    final String apiPath = '/project/oauth2/clerk';
+
+    final Map<String, dynamic> apiParams = {
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (enabled != null) 'enabled': enabled,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.patch,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.OAuth2Clerk.fromMap(res.data);
   }
 
   /// Update the project OAuth2 Cloudflare configuration.
@@ -2326,6 +2388,36 @@ class Project extends Service {
     return models.OAuth2Stripe.fromMap(res.data);
   }
 
+  /// Update the project OAuth2 Supabase configuration.
+  Future<models.OAuth2Supabase> updateOAuth2Supabase({
+    String? clientId,
+    String? clientSecret,
+    bool? enabled,
+  }) async {
+    final String apiPath = '/project/oauth2/supabase';
+
+    final Map<String, dynamic> apiParams = {
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (enabled != null) 'enabled': enabled,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.patch,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.OAuth2Supabase.fromMap(res.data);
+  }
+
   /// Update the project OAuth2 TikTok configuration.
   Future<models.OAuth2TikTok> updateOAuth2TikTok({
     String? clientId,
@@ -2930,6 +3022,12 @@ class Project extends Service {
       if (response['\$id'] == "netlify") {
         return models.OAuth2Netlify.fromMap(response);
       }
+      if (response['\$id'] == "clerk") {
+        return models.OAuth2Clerk.fromMap(response);
+      }
+      if (response['\$id'] == "supabase") {
+        return models.OAuth2Supabase.fromMap(response);
+      }
       if (response['\$id'] == "railway") {
         return models.OAuth2Railway.fromMap(response);
       }
@@ -2956,6 +3054,9 @@ class Project extends Service {
       }
       if (response['\$id'] == "resend") {
         return models.OAuth2Resend.fromMap(response);
+      }
+      if (response['\$id'] == "bird") {
+        return models.OAuth2Bird.fromMap(response);
       }
       if (response['\$id'] == "cloudflare") {
         return models.OAuth2Cloudflare.fromMap(response);
@@ -3068,8 +3169,8 @@ class Project extends Service {
     return res.data;
   }
 
-  /// Get a list of all platforms in the project. This endpoint returns an array
-  /// of all platforms and their configurations.
+  /// List the platforms and their configurations for the current project. A
+  /// platform ID missing from this list may still be in use by another project.
   Future<models.PlatformList> listPlatforms({
     List<String>? queries,
     bool? total,
@@ -4291,6 +4392,9 @@ class Project extends Service {
       }
       if (response['\$id'] == "account-devices") {
         return models.PolicyAccountDevices.fromMap(response);
+      }
+      if (response['\$id'] == "ai-data") {
+        return models.PolicyAiData.fromMap(response);
       }
 
       throw StateError(

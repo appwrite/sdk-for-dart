@@ -31,5 +31,6 @@ models.Message result = await messaging.createPush(
     critical: false, // (optional)
     priority: enums.MessagePriority.normal, // (optional)
     channelId: '<CHANNEL_ID>', // (optional)
+    mutableContent: false, // (optional)
 );
 ```

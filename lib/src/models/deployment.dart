@@ -53,6 +53,9 @@ class Deployment implements Model {
   /// The current build time in seconds.
   final int buildDuration;
 
+  /// Date the build was submitted in ISO 8601 format. Build time counts from here. Null while the deployment waits to be built.
+  final String? buildStartedAt;
+
   /// The name of the vcs provider repository
   final String providerRepositoryName;
 
@@ -101,6 +104,7 @@ class Deployment implements Model {
     required this.status,
     required this.buildLogs,
     required this.buildDuration,
+    this.buildStartedAt,
     required this.providerRepositoryName,
     required this.providerRepositoryOwner,
     required this.providerRepositoryUrl,
@@ -165,6 +169,7 @@ class Deployment implements Model {
       ),
       buildLogs: map['buildLogs'].toString(),
       buildDuration: map['buildDuration'],
+      buildStartedAt: map['buildStartedAt']?.toString(),
       providerRepositoryName: map['providerRepositoryName'].toString(),
       providerRepositoryOwner: map['providerRepositoryOwner'].toString(),
       providerRepositoryUrl: map['providerRepositoryUrl'].toString(),
@@ -198,6 +203,7 @@ class Deployment implements Model {
       "status": status.value,
       "buildLogs": buildLogs,
       "buildDuration": buildDuration,
+      "buildStartedAt": buildStartedAt,
       "providerRepositoryName": providerRepositoryName,
       "providerRepositoryOwner": providerRepositoryOwner,
       "providerRepositoryUrl": providerRepositoryUrl,

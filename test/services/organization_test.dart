@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -84,6 +101,7 @@ void main() {
         'budgetAlerts': [],
         'budgetNotify': [],
         'budgetCritical': [],
+        'reviewCreditsOverage': true,
         'billingPlan': "tier-1",
         'billingPlanId': "tier-1",
         'billingPlanDetails': <String, dynamic>{
@@ -97,6 +115,7 @@ void main() {
           'storage': 25,
           'imageTransformations': 100,
           'screenshotsGenerated': 50,
+          'reviewCredits': 2000,
           'webhooks': 25,
           'wafRules': 2,
           'environments': 3,
@@ -121,9 +140,18 @@ void main() {
           'topics': 1,
           'authPhone': 10,
           'domains': 5,
+          'analyticsProperties': 5,
           'usageLogs': 30,
           'projectInactivityDays': 7,
           'alertLimit': 80,
+          'monitors': 25,
+          'probes': 1,
+          'monitorsAllowProbes': true,
+          'alertInterval': 60,
+          'probeInterval': 60,
+          'escalations': 10,
+          'escalationSteps': 10,
+          'alertRetention': 90,
           'addons': <String, dynamic>{},
           'budgetCapEnabled': true,
           'customSmtp': true,
@@ -138,6 +166,7 @@ void main() {
           'supportsOrganizationRoles': true,
           'supportsCredits': true,
           'supportsDedicatedDatabases': true,
+          'supportsAI': true,
           'supportsDisposableEmailValidation': true,
           'supportsCanonicalEmailValidation': true,
           'supportsFreeEmailValidation': true,
@@ -148,6 +177,10 @@ void main() {
             'baa': true,
             'premiumGeoDB': true,
             'premiumGeoDBOrg': true,
+            'sso': true,
+            'ssoOrg': true,
+            'backup_recovery': true,
+            'ldap': true,
           },
           'deploymentSize': 30,
           'buildSize': 2000,
@@ -160,6 +193,7 @@ void main() {
         'billingEmail': "billing@org.example",
         'status': "active",
         'markedForDeletion': true,
+        'ssoRequired': true,
         'platform': "imagine",
         'projects': [],
       };
@@ -199,6 +233,7 @@ void main() {
         'budgetAlerts': [],
         'budgetNotify': [],
         'budgetCritical': [],
+        'reviewCreditsOverage': true,
         'billingPlan': "tier-1",
         'billingPlanId': "tier-1",
         'billingPlanDetails': <String, dynamic>{
@@ -212,6 +247,7 @@ void main() {
           'storage': 25,
           'imageTransformations': 100,
           'screenshotsGenerated': 50,
+          'reviewCredits': 2000,
           'webhooks': 25,
           'wafRules': 2,
           'environments': 3,
@@ -236,9 +272,18 @@ void main() {
           'topics': 1,
           'authPhone': 10,
           'domains': 5,
+          'analyticsProperties': 5,
           'usageLogs': 30,
           'projectInactivityDays': 7,
           'alertLimit': 80,
+          'monitors': 25,
+          'probes': 1,
+          'monitorsAllowProbes': true,
+          'alertInterval': 60,
+          'probeInterval': 60,
+          'escalations': 10,
+          'escalationSteps': 10,
+          'alertRetention': 90,
           'addons': <String, dynamic>{},
           'budgetCapEnabled': true,
           'customSmtp': true,
@@ -253,6 +298,7 @@ void main() {
           'supportsOrganizationRoles': true,
           'supportsCredits': true,
           'supportsDedicatedDatabases': true,
+          'supportsAI': true,
           'supportsDisposableEmailValidation': true,
           'supportsCanonicalEmailValidation': true,
           'supportsFreeEmailValidation': true,
@@ -263,6 +309,10 @@ void main() {
             'baa': true,
             'premiumGeoDB': true,
             'premiumGeoDBOrg': true,
+            'sso': true,
+            'ssoOrg': true,
+            'backup_recovery': true,
+            'ldap': true,
           },
           'deploymentSize': 30,
           'buildSize': 2000,
@@ -275,6 +325,7 @@ void main() {
         'billingEmail': "billing@org.example",
         'status': "active",
         'markedForDeletion': true,
+        'ssoRequired': true,
         'platform': "imagine",
         'projects': [],
       };

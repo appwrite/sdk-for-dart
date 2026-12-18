@@ -16,6 +16,7 @@ models.AnalyticsMetricList result = await analytics.listMetrics(
     interval: enums.AnalyticsInterval.oneHour, // (optional)
     dimensions: [enums.AnalyticsDimension.country], // (optional)
     propKey: '<PROP_KEY>', // (optional)
+    goalId: '<GOAL_ID>', // (optional)
     dateRange: '<DATE_RANGE>', // (optional)
     startAt: '2020-10-15T06:38:00.000+00:00', // (optional)
     endAt: '2020-10-15T06:38:00.000+00:00', // (optional)

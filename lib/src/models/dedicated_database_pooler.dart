@@ -20,18 +20,6 @@ class DedicatedDatabasePooler implements Model {
   /// Whether SELECTs are routed to HA replicas while writes and locked reads stay on the primary. Active only when HA is enabled.
   final bool readWriteSplitting;
 
-  /// Effective CPU request applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (5% of DB CPU, floor 100m) unless overridden.
-  final String poolerCpuRequest;
-
-  /// Effective CPU limit applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (10% of DB CPU, floor 200m) unless overridden.
-  final String poolerCpuLimit;
-
-  /// Effective memory request applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (7.5% of DB memory, floor 64Mi) unless overridden.
-  final String poolerMemoryRequest;
-
-  /// Effective memory limit applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (15% of DB memory, floor 128Mi) unless overridden.
-  final String poolerMemoryLimit;
-
   DedicatedDatabasePooler({
     required this.enabled,
     required this.mode,
@@ -39,10 +27,6 @@ class DedicatedDatabasePooler implements Model {
     required this.defaultPoolSize,
     required this.port,
     required this.readWriteSplitting,
-    required this.poolerCpuRequest,
-    required this.poolerCpuLimit,
-    required this.poolerMemoryRequest,
-    required this.poolerMemoryLimit,
   });
   factory DedicatedDatabasePooler.fromMap(
     Map<String, dynamic> map,
@@ -54,10 +38,6 @@ class DedicatedDatabasePooler implements Model {
       'defaultPoolSize': 20,
       'port': 6432,
       'readWriteSplitting': false,
-      'poolerCpuRequest': "",
-      'poolerCpuLimit': "",
-      'poolerMemoryRequest': "",
-      'poolerMemoryLimit': "",
       ...map,
     };
 
@@ -68,10 +48,6 @@ class DedicatedDatabasePooler implements Model {
       defaultPoolSize: map['defaultPoolSize'],
       port: map['port'],
       readWriteSplitting: map['readWriteSplitting'],
-      poolerCpuRequest: map['poolerCpuRequest'].toString(),
-      poolerCpuLimit: map['poolerCpuLimit'].toString(),
-      poolerMemoryRequest: map['poolerMemoryRequest'].toString(),
-      poolerMemoryLimit: map['poolerMemoryLimit'].toString(),
     );
   }
 
@@ -84,10 +60,6 @@ class DedicatedDatabasePooler implements Model {
       "defaultPoolSize": defaultPoolSize,
       "port": port,
       "readWriteSplitting": readWriteSplitting,
-      "poolerCpuRequest": poolerCpuRequest,
-      "poolerCpuLimit": poolerCpuLimit,
-      "poolerMemoryRequest": poolerMemoryRequest,
-      "poolerMemoryLimit": poolerMemoryLimit,
     };
   }
 }

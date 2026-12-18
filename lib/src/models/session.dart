@@ -92,6 +92,45 @@ class Session implements Model {
   /// Most recent date in ISO 8601 format when the session successfully passed MFA challenge.
   final String mfaUpdatedAt;
 
+  /// City
+  final String? city;
+
+  /// Name of timezone
+  final String? timeZone;
+
+  /// Postal code
+  final String? postalCode;
+
+  /// Latitude
+  final double? latitude;
+
+  /// Longitude
+  final double? longitude;
+
+  /// Continent code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/List_of_country_codes) two-character format
+  final String? continentCode;
+
+  /// Weather code associated with the session location
+  final String? weatherCode;
+
+  /// Autonomous System Number (ASN) of the session IP
+  final String? autonomousSystemNumber;
+
+  /// Organization that owns the ASN
+  final String? autonomousSystemOrganization;
+
+  /// Connection type of the session IP (e.g. cable, cellular, corporate)
+  final String? connectionType;
+
+  /// User type classification of the session IP (e.g. residential, business, hosting)
+  final String? connectionUsageType;
+
+  /// Registered organization of the session IP
+  final String? connectionOrganization;
+
+  /// Internet service provider of the session IP
+  final String? isp;
+
   Session({
     required this.$id,
     required this.$createdAt,
@@ -123,6 +162,19 @@ class Session implements Model {
     required this.factors,
     required this.secret,
     required this.mfaUpdatedAt,
+    this.city,
+    this.timeZone,
+    this.postalCode,
+    this.latitude,
+    this.longitude,
+    this.continentCode,
+    this.weatherCode,
+    this.autonomousSystemNumber,
+    this.autonomousSystemOrganization,
+    this.connectionType,
+    this.connectionUsageType,
+    this.connectionOrganization,
+    this.isp,
   });
   factory Session.fromMap(
     Map<String, dynamic> map,
@@ -192,6 +244,20 @@ class Session implements Model {
       factors: List.from(map['factors'] ?? []),
       secret: map['secret'].toString(),
       mfaUpdatedAt: map['mfaUpdatedAt'].toString(),
+      city: map['city']?.toString(),
+      timeZone: map['timeZone']?.toString(),
+      postalCode: map['postalCode']?.toString(),
+      latitude: map['latitude']?.toDouble(),
+      longitude: map['longitude']?.toDouble(),
+      continentCode: map['continentCode']?.toString(),
+      weatherCode: map['weatherCode']?.toString(),
+      autonomousSystemNumber: map['autonomousSystemNumber']?.toString(),
+      autonomousSystemOrganization:
+          map['autonomousSystemOrganization']?.toString(),
+      connectionType: map['connectionType']?.toString(),
+      connectionUsageType: map['connectionUsageType']?.toString(),
+      connectionOrganization: map['connectionOrganization']?.toString(),
+      isp: map['isp']?.toString(),
     );
   }
 
@@ -228,6 +294,19 @@ class Session implements Model {
       "factors": factors,
       "secret": secret,
       "mfaUpdatedAt": mfaUpdatedAt,
+      "city": city,
+      "timeZone": timeZone,
+      "postalCode": postalCode,
+      "latitude": latitude,
+      "longitude": longitude,
+      "continentCode": continentCode,
+      "weatherCode": weatherCode,
+      "autonomousSystemNumber": autonomousSystemNumber,
+      "autonomousSystemOrganization": autonomousSystemOrganization,
+      "connectionType": connectionType,
+      "connectionUsageType": connectionUsageType,
+      "connectionOrganization": connectionOrganization,
+      "isp": isp,
     };
   }
 }

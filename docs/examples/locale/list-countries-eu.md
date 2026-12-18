@@ -11,5 +11,6 @@ Locale locale = Locale(client);
 
 models.CountryList result = await locale.listCountriesEU(
     total: false, // (optional)
+    queries: [], // (optional)
 );
 ```

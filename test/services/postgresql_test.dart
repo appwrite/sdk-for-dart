@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -1660,10 +1677,6 @@ void main() {
         'defaultPoolSize': 25,
         'port': 6432,
         'readWriteSplitting': true,
-        'poolerCpuRequest': "100m",
-        'poolerCpuLimit': "200m",
-        'poolerMemoryRequest': "64Mi",
-        'poolerMemoryLimit': "128Mi",
       };
 
       when(
@@ -1700,10 +1713,6 @@ void main() {
         'defaultPoolSize': 25,
         'port': 6432,
         'readWriteSplitting': true,
-        'poolerCpuRequest': "100m",
-        'poolerCpuLimit': "200m",
-        'poolerMemoryRequest': "64Mi",
-        'poolerMemoryLimit': "128Mi",
       };
 
       when(
@@ -1722,10 +1731,6 @@ void main() {
         maxConnections: 1,
         defaultPoolSize: 1,
         readWriteSplitting: false,
-        poolerCpuRequest: "<POOLER_CPU_REQUEST>",
-        poolerCpuLimit: "<POOLER_CPU_LIMIT>",
-        poolerMemoryRequest: "<POOLER_MEMORY_REQUEST>",
-        poolerMemoryLimit: "<POOLER_MEMORY_LIMIT>",
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -1741,10 +1746,6 @@ void main() {
         "maxConnections": 1,
         "defaultPoolSize": 1,
         "readWriteSplitting": false,
-        "poolerCpuRequest": "<POOLER_CPU_REQUEST>",
-        "poolerCpuLimit": "<POOLER_CPU_LIMIT>",
-        "poolerMemoryRequest": "<POOLER_MEMORY_REQUEST>",
-        "poolerMemoryLimit": "<POOLER_MEMORY_LIMIT>",
       });
       expect(response, isA<models.DedicatedDatabasePooler>());
     });

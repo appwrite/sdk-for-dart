@@ -4,6 +4,7 @@ import 'client_stub.dart'
     if (dart.library.html) 'client_browser.dart'
     if (dart.library.io) 'client_io.dart';
 import 'response.dart';
+import 'stream_event.dart';
 import 'upload_progress.dart';
 
 /// [Client] that handles requests to Appwrite
@@ -81,6 +82,11 @@ abstract class Client {
   /// The user agent string of the client that made the request
   Client setForwardedUserAgent(String value);
 
+  /// Set ForwardedIP
+  ///
+  /// The IP address of the client that made the request
+  Client setForwardedIP(String value);
+
   /// Set Cookie
   ///
   /// The user cookie to authenticate with. Used by SDKs that forward an incoming Cookie header in server-side runtimes.
@@ -132,5 +138,18 @@ abstract class Client {
     Map<String, String> headers = const {},
     Map<String, dynamic> params = const {},
     ResponseType? responseType,
+  });
+
+  /// Send the API request to an endpoint that answers with server-sent
+  /// events, and get each event as it arrives.
+  ///
+  /// The request is sent when the stream is listened to, and cancelling the
+  /// subscription closes the connection. A refused request and an `error`
+  /// event are stream errors of type `AppwriteException`.
+  Stream<StreamEvent> stream(
+    HttpMethod method, {
+    String path = '',
+    Map<String, String> headers = const {},
+    Map<String, dynamic> params = const {},
   });
 }

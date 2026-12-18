@@ -35,11 +35,13 @@ class Locale extends Service {
   /// 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
   Future<models.LocaleCodeList> listCodes({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/codes';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -61,11 +63,13 @@ class Locale extends Service {
   /// supported language.
   Future<models.ContinentList> listContinents({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/continents';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -87,11 +91,13 @@ class Locale extends Service {
   /// supported language.
   Future<models.CountryList> listCountries({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/countries';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -113,11 +119,13 @@ class Locale extends Service {
   /// locale header to get the data in a supported language.
   Future<models.CountryList> listCountriesEU({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/countries/eu';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -139,11 +147,13 @@ class Locale extends Service {
   /// data in a supported language.
   Future<models.PhoneList> listCountriesPhones({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/countries/phones';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -166,11 +176,13 @@ class Locale extends Service {
   /// header to get the data in a supported language.
   Future<models.CurrencyList> listCurrencies({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/currencies';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -192,11 +204,13 @@ class Locale extends Service {
   /// in English, and name in the respective language.
   Future<models.LanguageList> listLanguages({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/locale/languages';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {

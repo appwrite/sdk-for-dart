@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -776,6 +793,71 @@ void main() {
       ).captured.single;
       expect(params, isEmpty);
       expect(response, isA<models.DnsRecordsList>());
+    });
+
+    test('test method getPrivacy()', () async {
+      final Map<String, dynamic> data = {
+        'enabled': true,
+      };
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await domains.getPrivacy(
+        domainId: "<DOMAIN_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/domains/%3CDOMAIN_ID%3E/privacy",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+      expect(response, isA<models.DomainPrivacy>());
+    });
+
+    test('test method updatePrivacy()', () async {
+      final Map<String, dynamic> data = {
+        'enabled': true,
+      };
+
+      when(
+        client.call(
+          HttpMethod.patch,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await domains.updatePrivacy(
+        domainId: "<DOMAIN_ID>",
+        enabled: false,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.patch,
+          path: "/domains/%3CDOMAIN_ID%3E/privacy",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "enabled": false,
+      });
+      expect(response, isA<models.DomainPrivacy>());
     });
 
     test('test method listRecords()', () async {
@@ -1787,8 +1869,8 @@ void main() {
       final response = await domains.createRecordTXT(
         domainId: "<DOMAIN_ID>",
         name: "name",
-        ttl: 1,
         value: "<VALUE>",
+        ttl: 1,
         comment: "<COMMENT>",
       );
       final Map<String, dynamic> params = verify(
@@ -1925,6 +2007,34 @@ void main() {
         client.call(
           HttpMethod.delete,
           path: "/domains/%3CDOMAIN_ID%3E/records/%3CRECORD_ID%3E",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+    });
+
+    test('test method createRegistrantVerification()', () async {
+      final data = '';
+
+      when(
+        client.call(
+          HttpMethod.post,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await domains.createRegistrantVerification(
+        domainId: "<DOMAIN_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.post,
+          path: "/domains/%3CDOMAIN_ID%3E/registrant/verification",
           headers: anyNamed('headers'),
           params: captureAnyNamed('params'),
           responseType: anyNamed('responseType'),

@@ -20,6 +20,9 @@ class Team implements Model {
   /// Team preferences as a key-value object
   final Preferences prefs;
 
+  /// Whether members on the team&#039;s verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
+  final bool ssoRequired;
+
   Team({
     required this.$id,
     required this.$createdAt,
@@ -27,6 +30,7 @@ class Team implements Model {
     required this.name,
     required this.total,
     required this.prefs,
+    required this.ssoRequired,
   });
   factory Team.fromMap(
     Map<String, dynamic> map,
@@ -37,6 +41,7 @@ class Team implements Model {
       '\$updatedAt': "",
       'name': "",
       'total': 0,
+      'ssoRequired': false,
       ...map,
     };
 
@@ -49,6 +54,7 @@ class Team implements Model {
       prefs: Preferences.fromMap(
         map['prefs'] ?? <String, dynamic>{},
       ),
+      ssoRequired: map['ssoRequired'],
     );
   }
 
@@ -61,6 +67,7 @@ class Team implements Model {
       "name": name,
       "total": total,
       "prefs": prefs.toMap(),
+      "ssoRequired": ssoRequired,
     };
   }
 }

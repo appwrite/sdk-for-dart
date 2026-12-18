@@ -11,5 +11,6 @@ Locale locale = Locale(client);
 
 models.CurrencyList result = await locale.listCurrencies(
     total: false, // (optional)
+    queries: [], // (optional)
 );
 ```

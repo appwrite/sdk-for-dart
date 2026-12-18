@@ -468,6 +468,244 @@ class Analytics extends Service {
     return res.data;
   }
 
+  /// List the goals of an analytics property.
+  Future<models.AnalyticsGoalList> listGoals({
+    required String propertyId,
+    List<String>? queries,
+    String? search,
+    bool? total,
+  }) async {
+    if (propertyId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "propertyId"',
+      );
+    }
+
+    final String apiPath =
+        '/analytics/properties/{propertyId}/goals'.replaceAll(
+      '{propertyId}',
+      _encodePath(propertyId),
+    );
+
+    final Map<String, dynamic> apiParams = {
+      if (queries != null) 'queries': queries,
+      if (search != null) 'search': search,
+      if (total != null) 'total': total,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.get,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.AnalyticsGoalList.fromMap(res.data);
+  }
+
+  /// Create a goal on an analytics property. An `event` goal completes on a
+  /// custom event name; a `page` goal completes on a view of a matching path,
+  /// where `*` matches within one path segment and `**` across segments. Either
+  /// can be narrowed with `props.<key>` queries.
+  Future<models.AnalyticsGoal> createGoal({
+    required String propertyId,
+    required String goalId,
+    required String name,
+    required enums.AnalyticsGoalType type,
+    String? eventName,
+    String? pagePath,
+    List<String>? queries,
+  }) async {
+    if (propertyId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "propertyId"',
+      );
+    }
+
+    final String apiPath =
+        '/analytics/properties/{propertyId}/goals'.replaceAll(
+      '{propertyId}',
+      _encodePath(propertyId),
+    );
+
+    final Map<String, dynamic> apiParams = {
+      'goalId': goalId,
+      'name': name,
+      'type': type.value,
+      if (eventName != null) 'eventName': eventName,
+      if (pagePath != null) 'pagePath': pagePath,
+      if (queries != null) 'queries': queries,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.post,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.AnalyticsGoal.fromMap(res.data);
+  }
+
+  /// Get an analytics goal by its unique ID.
+  Future<models.AnalyticsGoal> getGoal({
+    required String propertyId,
+    required String goalId,
+  }) async {
+    if (propertyId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "propertyId"',
+      );
+    }
+
+    if (goalId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "goalId"',
+      );
+    }
+
+    final String apiPath = '/analytics/properties/{propertyId}/goals/{goalId}'
+        .replaceAll(
+          '{propertyId}',
+          _encodePath(propertyId),
+        )
+        .replaceAll(
+          '{goalId}',
+          _encodePath(goalId),
+        );
+
+    final Map<String, dynamic> apiParams = {};
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.get,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.AnalyticsGoal.fromMap(res.data);
+  }
+
+  /// Update an analytics goal. Only the attributes you pass are changed; omitted
+  /// attributes keep their current value. Switching `type` also needs the
+  /// matching `eventName` or `pagePath`, and an empty value for the other.
+  Future<models.AnalyticsGoal> updateGoal({
+    required String propertyId,
+    required String goalId,
+    String? name,
+    enums.AnalyticsGoalType? type,
+    String? eventName,
+    String? pagePath,
+    List<String>? queries,
+  }) async {
+    if (propertyId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "propertyId"',
+      );
+    }
+
+    if (goalId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "goalId"',
+      );
+    }
+
+    final String apiPath = '/analytics/properties/{propertyId}/goals/{goalId}'
+        .replaceAll(
+          '{propertyId}',
+          _encodePath(propertyId),
+        )
+        .replaceAll(
+          '{goalId}',
+          _encodePath(goalId),
+        );
+
+    final Map<String, dynamic> apiParams = {
+      if (name != null) 'name': name,
+      if (type != null) 'type': type?.value,
+      if (eventName != null) 'eventName': eventName,
+      if (pagePath != null) 'pagePath': pagePath,
+      if (queries != null) 'queries': queries,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.patch,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.AnalyticsGoal.fromMap(res.data);
+  }
+
+  /// Delete an analytics goal. Its conversions are computed at read time, so no
+  /// event data is removed.
+  Future deleteGoal({
+    required String propertyId,
+    required String goalId,
+  }) async {
+    if (propertyId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "propertyId"',
+      );
+    }
+
+    if (goalId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "goalId"',
+      );
+    }
+
+    final String apiPath = '/analytics/properties/{propertyId}/goals/{goalId}'
+        .replaceAll(
+          '{propertyId}',
+          _encodePath(propertyId),
+        )
+        .replaceAll(
+          '{goalId}',
+          _encodePath(goalId),
+        );
+
+    final Map<String, dynamic> apiParams = {};
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.delete,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return res.data;
+  }
+
   /// Read analytics metrics (visitors, sessions, pageviews, events, bounceRate,
   /// …) for a property over a date range.
   ///
@@ -491,7 +729,23 @@ class Analytics extends Service {
   /// Custom event props: `dimensions[]=props` ranks the prop keys seen in the
   /// window, and adding `propKey` ranks the values of that one key. `queries[]`
   /// filters on a prop's value with the `props.<key>` attribute, e.g.
-  /// `equal("props.plan", ["pro"])`.
+  /// `Query.equal("props.plan", ["pro"])`.
+  ///
+  /// Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first
+  /// and last event time for that value in the window. For a mobile app,
+  /// `dimensions[]=props` with `propKey=appVersion` lists its releases with when
+  /// each was first seen, and `Query.equal("props.appVersion", ["1.2.0",
+  /// "1.3.0"])` narrows a series or breakdown to those versions.
+  ///
+  /// **Totals include bots** (crawlers, AI agents, monitors). For human traffic
+  /// only, filter with `Query.equal("trafficType", ["human"])`; break down by
+  /// `trafficType`, `botCategory` or `botName` to analyse the bots.
+  ///
+  /// Goals: pass `goalId` to add `conversions`, `conversionEvents` and
+  /// `conversionRate` to every row; `visitors` stays the row's full population.
+  /// `dimensions[]=goal` returns one row per goal, with `value` the goal name,
+  /// `visitors` its converters and `events` its completions. `goalId` is not
+  /// available with the `entryPage` and `exitPage` breakdowns yet.
   ///
   /// Combining `dimensions[]` with `interval` is not supported yet. `queries[]`
   /// filters the underlying events using standard Utopia query syntax.
@@ -501,6 +755,7 @@ class Analytics extends Service {
     enums.AnalyticsInterval? interval,
     List<enums.AnalyticsDimension>? dimensions,
     String? propKey,
+    String? goalId,
     String? dateRange,
     String? startAt,
     String? endAt,
@@ -525,6 +780,7 @@ class Analytics extends Service {
       if (dimensions != null)
         'dimensions': dimensions?.map((e) => e.value).toList(),
       if (propKey != null) 'propKey': propKey,
+      if (goalId != null) 'goalId': goalId,
       if (dateRange != null) 'dateRange': dateRange,
       if (startAt != null) 'startAt': startAt,
       if (endAt != null) 'endAt': endAt,

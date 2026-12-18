@@ -8,5 +8,7 @@ Client client = Client()
 
 Avatars avatars = Avatars(client);
 
-await avatars.deletePhoto();
+await avatars.deletePhoto(
+    userId: '<USER_ID>', // (optional)
+);
 ```

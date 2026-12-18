@@ -61,6 +61,9 @@ class Sites extends Service {
     int? deploymentRetention,
     List<enums.ProjectKeyScopes>? scopes,
     String? description,
+    bool? providerComments,
+    bool? providerDeployments,
+    bool? providerStatuses,
   }) async {
     final String apiPath = '/sites';
 
@@ -94,6 +97,10 @@ class Sites extends Service {
         'deploymentRetention': deploymentRetention,
       if (scopes != null) 'scopes': scopes?.map((e) => e.value).toList(),
       if (description != null) 'description': description,
+      if (providerComments != null) 'providerComments': providerComments,
+      if (providerDeployments != null)
+        'providerDeployments': providerDeployments,
+      if (providerStatuses != null) 'providerStatuses': providerStatuses,
     };
 
     final Map<String, String> apiHeaders = {
@@ -116,11 +123,13 @@ class Sites extends Service {
   /// instance.
   Future<models.FrameworkList> listFrameworks({
     bool? total,
+    List<String>? queries,
   }) async {
     final String apiPath = '/sites/frameworks';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
+      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -224,6 +233,9 @@ class Sites extends Service {
     int? deploymentRetention,
     List<enums.ProjectKeyScopes>? scopes,
     String? description,
+    bool? providerComments,
+    bool? providerDeployments,
+    bool? providerStatuses,
   }) async {
     if (siteId.isEmpty) {
       throw AppwriteException(
@@ -265,6 +277,10 @@ class Sites extends Service {
         'deploymentRetention': deploymentRetention,
       if (scopes != null) 'scopes': scopes?.map((e) => e.value).toList(),
       if (description != null) 'description': description,
+      if (providerComments != null) 'providerComments': providerComments,
+      if (providerDeployments != null)
+        'providerDeployments': providerDeployments,
+      if (providerStatuses != null) 'providerStatuses': providerStatuses,
     };
 
     final Map<String, String> apiHeaders = {

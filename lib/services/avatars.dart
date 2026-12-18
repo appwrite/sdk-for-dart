@@ -293,19 +293,23 @@ class Avatars extends Service {
     return res.data;
   }
 
-  /// Update the profile photo of the currently authenticated user. The uploaded
-  /// image takes priority over every other photo source, including OAuth2
-  /// identity photos, Gravatar, and Libravatar. Updating an already customized
-  /// photo replaces it. The image must be at most 5MB and is sent in a single
-  /// request.
+  /// Update the profile photo of the currently authenticated user, or of the
+  /// user passed as `userId`. Setting another user's photo needs the
+  /// `users.write` scope, so only API keys and Console admins can pass `userId`.
+  /// The uploaded image takes priority over every other photo source, including
+  /// OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
+  /// customized photo replaces it. The image must be at most 5MB and is sent in
+  /// a single request.
   Future<models.Account> updatePhoto({
     required InputFile file,
+    String? userId,
     Function(UploadProgress)? onProgress,
   }) async {
     final String apiPath = '/avatars/photo';
 
     final Map<String, dynamic> apiParams = {
       'file': file,
+      if (userId != null) 'userId': userId,
     };
 
     final Map<String, String> apiHeaders = {
@@ -329,15 +333,20 @@ class Avatars extends Service {
     return models.Account.fromMap(res.data);
   }
 
-  /// Delete the profile photo of the currently authenticated user and store the
-  /// built-in static placeholder in its place. The placeholder is the user's
-  /// photo from then on, so it takes priority over every other photo source —
-  /// OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new
-  /// photo is uploaded with avatars.updatePhoto.
-  Future deletePhoto() async {
+  /// Delete the profile photo of the currently authenticated user, or of the
+  /// user passed as `userId`, and store the built-in static placeholder in its
+  /// place. The placeholder is the user's photo from then on, so it takes
+  /// priority over every other photo source — OAuth2 identity photos,
+  /// Gravatar, Libravatar, and initials — until a new photo is uploaded with
+  /// avatars.updatePhoto.
+  Future deletePhoto({
+    String? userId,
+  }) async {
     final String apiPath = '/avatars/photo';
 
-    final Map<String, dynamic> apiParams = {};
+    final Map<String, dynamic> apiParams = {
+      if (userId != null) 'userId': userId,
+    };
 
     final Map<String, String> apiHeaders = {
       'X-Appwrite-Project': client.config['project'] ?? '',
@@ -460,6 +469,128 @@ class Avatars extends Service {
       headers: apiHeaders,
       responseType: ResponseType.bytes,
     );
+    return res.data;
+  }
+
+  /// Returns the photo of a team: the uploaded photo (see
+  /// avatars.updateTeamPhoto), else the initials of the team name, else a
+  /// built-in static placeholder.
+  Future<Uint8List> getTeamPhoto({
+    required String teamId,
+    int? width,
+    int? height,
+    int? quality,
+    String? output,
+  }) async {
+    if (teamId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "teamId"',
+      );
+    }
+
+    final String apiPath = '/avatars/teams/{teamId}/photo'.replaceAll(
+      '{teamId}',
+      _encodePath(teamId),
+    );
+
+    final Map<String, dynamic> apiParams = {
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (quality != null) 'quality': quality,
+      if (output != null) 'output': output,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'accept': 'image/*',
+    };
+
+    final res = await client.call(
+      HttpMethod.get,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+      responseType: ResponseType.bytes,
+    );
+    return res.data;
+  }
+
+  /// Update the photo of a team. Updating an already customized photo replaces
+  /// it. The image must be at most 5MB and is sent in a single request.
+  Future<models.Team> updateTeamPhoto({
+    required String teamId,
+    required InputFile file,
+    Function(UploadProgress)? onProgress,
+  }) async {
+    if (teamId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "teamId"',
+      );
+    }
+
+    final String apiPath = '/avatars/teams/{teamId}/photo'.replaceAll(
+      '{teamId}',
+      _encodePath(teamId),
+    );
+
+    final Map<String, dynamic> apiParams = {
+      'file': file,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'multipart/form-data',
+      'accept': 'application/json',
+    };
+
+    String idParamName = '';
+    final paramName = 'file';
+    final res = await client.chunkedUpload(
+      path: apiPath,
+      params: apiParams,
+      paramName: paramName,
+      idParamName: idParamName,
+      headers: apiHeaders,
+      onProgress: onProgress,
+      method: HttpMethod.put,
+    );
+
+    return models.Team.fromMap(res.data);
+  }
+
+  /// Delete the photo of a team and store the built-in static placeholder in its
+  /// place. The placeholder is the team's photo from then on, so it takes
+  /// priority over the initials of the team name until a new photo is uploaded
+  /// with avatars.updateTeamPhoto.
+  Future deleteTeamPhoto({
+    required String teamId,
+  }) async {
+    if (teamId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "teamId"',
+      );
+    }
+
+    final String apiPath = '/avatars/teams/{teamId}/photo'.replaceAll(
+      '{teamId}',
+      _encodePath(teamId),
+    );
+
+    final Map<String, dynamic> apiParams = {};
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.delete,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
     return res.data;
   }
 }

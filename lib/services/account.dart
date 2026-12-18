@@ -999,8 +999,10 @@ class Account extends Service {
   }
 
   /// Generate recovery codes as backup for MFA flow. It's recommended to
-  /// generate and show then immediately after user successfully adds their
-  /// authehticator. Recovery codes can be used as a MFA verification type in
+  /// generate and show them immediately after the user successfully adds their
+  /// authenticator. Once MFA is enabled on the account, a recent MFA challenge
+  /// is required to generate them. Recovery codes can be used as a MFA
+  /// verification type in
   /// [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge)
   /// method.
   @Deprecated(
@@ -1028,8 +1030,10 @@ class Account extends Service {
   }
 
   /// Generate recovery codes as backup for MFA flow. It's recommended to
-  /// generate and show then immediately after user successfully adds their
-  /// authehticator. Recovery codes can be used as a MFA verification type in
+  /// generate and show them immediately after the user successfully adds their
+  /// authenticator. Once MFA is enabled on the account, a recent MFA challenge
+  /// is required to generate them. Recovery codes can be used as a MFA
+  /// verification type in
   /// [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge)
   /// method.
   Future<models.MfaRecoveryCodes> createMFARecoveryCodes() async {
@@ -2210,6 +2214,9 @@ class Account extends Service {
       'project': client.config['project'],
       'session': client.config['session'],
     };
+    if ((client.config['environment'] ?? '').isNotEmpty) {
+      params['environment'] = client.config['environment'];
+    }
 
     final List query = [];
 
@@ -2341,6 +2348,176 @@ class Account extends Service {
     return models.Token.fromMap(res.data);
   }
 
+  /// Start signing in on this device by approving the sign-in from another
+  /// device where the user is already signed in. Show the returned `url` as a QR
+  /// code, for example with the [QR code
+  /// avatar](/docs/references/cloud/client-web/avatars#getQR), and keep the
+  /// returned `secret` on this device. The signed-in device scans the code,
+  /// reads the request with [Get QR
+  /// token](/docs/references/cloud/client-web/account#getQRToken) and approves
+  /// or rejects it with [Update QR token
+  /// status](/docs/references/cloud/client-web/account#updateQRTokenStatus).
+  /// Meanwhile, poll [Get QR token
+  /// status](/docs/references/cloud/client-web/account#getQRTokenStatus) with
+  /// the token ID and secret, or subscribe to the `qrTokens.{tokenId}`
+  /// [Realtime](/docs/apis/realtime) channel. Once the status is `approved`,
+  /// exchange the token ID and secret for a session with [Create
+  /// session](/docs/references/cloud/client-web/account#createSession). The
+  /// token expires after 5 minutes.
+  Future<models.QrToken> createQRToken({
+    required String url,
+    bool? phrase,
+  }) async {
+    final String apiPath = '/account/tokens/qr';
+
+    final Map<String, dynamic> apiParams = {
+      'url': url,
+      if (phrase != null) 'phrase': phrase,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.post,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.QrToken.fromMap(res.data);
+  }
+
+  /// Get a QR token by its unique ID, as the signed-in user who scanned its QR
+  /// code. The response describes the device asking to be signed in, its IP,
+  /// country, browser and operating system, and the security phrase if one was
+  /// requested. Show these to the user before they approve or reject the sign-in
+  /// with [Update QR token
+  /// status](/docs/references/cloud/client-web/account#updateQRTokenStatus). The
+  /// secret is never included.
+  Future<models.QrToken> getQRToken({
+    required String tokenId,
+  }) async {
+    if (tokenId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "tokenId"',
+      );
+    }
+
+    final String apiPath = '/account/tokens/qr/{tokenId}'.replaceAll(
+      '{tokenId}',
+      _encodePath(tokenId),
+    );
+
+    final Map<String, dynamic> apiParams = {};
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.get,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.QrToken.fromMap(res.data);
+  }
+
+  /// Get the status of a QR token from the device that created it, using the
+  /// token ID and the secret returned by [Create QR
+  /// token](/docs/references/cloud/client-web/account#createQRToken). Poll this
+  /// endpoint every few seconds while the QR code is shown, or subscribe to the
+  /// `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel and call it
+  /// once after each time you connect, to catch a decision made before you were
+  /// listening. The status is `pending` until the signed-in user decides, then
+  /// `approved` or `rejected`, and `expired` if nobody decided in time. Once it
+  /// is `approved`, the response includes the ID of the user who approved, and
+  /// the token ID and secret can be exchanged for a session with [Create
+  /// session](/docs/references/cloud/client-web/account#createSession).
+  Future<models.QrTokenApproval> getQRTokenStatus({
+    required String tokenId,
+    required String secret,
+  }) async {
+    if (tokenId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "tokenId"',
+      );
+    }
+
+    final String apiPath = '/account/tokens/qr/{tokenId}/status'.replaceAll(
+      '{tokenId}',
+      _encodePath(tokenId),
+    );
+
+    final Map<String, dynamic> apiParams = {
+      'secret': secret,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.get,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.QrTokenApproval.fromMap(res.data);
+  }
+
+  /// Approve or reject a QR token as the signed-in user. Approving lets the
+  /// device that created the token sign in as this user: it exchanges the token
+  /// ID and its secret for a session with [Create
+  /// session](/docs/references/cloud/client-web/account#createSession). If the
+  /// user has MFA enabled, they can only approve from a session that completed
+  /// it, and the new session does not ask for a second factor again. Only a
+  /// pending token that has not expired can be updated, and the first decision
+  /// is final. Before approving, show the user the device details from [Get QR
+  /// token](/docs/references/cloud/client-web/account#getQRToken).
+  Future<models.QrToken> updateQRTokenStatus({
+    required String tokenId,
+    required enums.QRTokenStatus status,
+  }) async {
+    if (tokenId.isEmpty) {
+      throw AppwriteException(
+        'Missing required parameter: "tokenId"',
+      );
+    }
+
+    final String apiPath = '/account/tokens/qr/{tokenId}/status'.replaceAll(
+      '{tokenId}',
+      _encodePath(tokenId),
+    );
+
+    final Map<String, dynamic> apiParams = {
+      'status': status.value,
+    };
+
+    final Map<String, String> apiHeaders = {
+      'X-Appwrite-Project': client.config['project'] ?? '',
+      'content-type': 'application/json',
+      'accept': 'application/json',
+    };
+
+    final res = await client.call(
+      HttpMethod.patch,
+      path: apiPath,
+      params: apiParams,
+      headers: apiHeaders,
+    );
+
+    return models.QrToken.fromMap(res.data);
+  }
+
   /// Use this endpoint to send a verification message to your user email address
   /// to confirm they are the valid owners of that address. Both the **userId**
   /// and **secret** arguments will be passed as query parameters to the URL you
@@ -2349,7 +2526,7 @@ class Account extends Service {
   /// verification process by verifying both the **userId** and **secret**
   /// parameters. Learn more about how to [complete the verification
   /// process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification).
-  /// The verification link sent to the user's email address is valid for 7 days.
+  /// The verification link sent to the user's email address is valid for 1 hour.
   ///
   /// Please note that in order to avoid a [Redirect
   /// Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md),
@@ -2388,7 +2565,7 @@ class Account extends Service {
   /// verification process by verifying both the **userId** and **secret**
   /// parameters. Learn more about how to [complete the verification
   /// process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification).
-  /// The verification link sent to the user's email address is valid for 7 days.
+  /// The verification link sent to the user's email address is valid for 1 hour.
   ///
   /// Please note that in order to avoid a [Redirect
   /// Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md),
@@ -2564,8 +2741,7 @@ class Account extends Service {
   /// [accountUpdatePhone](https://appwrite.io/docs/references/cloud/client-web/account#updatePhone)
   /// endpoint. Learn more about how to [complete the verification
   /// process](https://appwrite.io/docs/references/cloud/client-web/account#updatePhoneVerification).
-  /// The verification code sent to the user's phone number is valid for 15
-  /// minutes.
+  /// The verification code sent to the user's phone number is valid for 1 hour.
   Future<models.Token> createPhoneVerification() async {
     final String apiPath = '/account/verifications/phone';
 

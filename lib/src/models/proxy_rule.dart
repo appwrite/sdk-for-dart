@@ -29,7 +29,7 @@ class ProxyRule implements Model {
   /// ID of deployment. Used if type is &quot;deployment&quot;
   final String deploymentId;
 
-  /// Type of deployment resource: function, site, or dedicatedDatabase.
+  /// Type of deployment resource: function, site, dedicatedDatabase, or sandbox.
   final enums.ProxyRuleDeploymentResourceType? deploymentResourceType;
 
   /// ID of deployment&#039;s resource (site or function ID). Used if type is &quot;deployment&quot;
@@ -53,6 +53,9 @@ class ProxyRule implements Model {
   /// Certificate status, as last reported by the certificate provider. Possible values are &quot;pending&quot;, &quot;processing&quot;, &quot;issued&quot;, &quot;renewing&quot;, &quot;expiring&quot;, &quot;blocked&quot;, &quot;failed&quot;, or &quot;unknown&quot;. &quot;expiring&quot; means the certificate expires soon, or has already expired, and the provider has not renewed it yet, &quot;blocked&quot; means the provider waits on a DNS record from the domain owner, and &quot;failed&quot; means the provider stopped trying or the last issuance or renewal attempt failed. Empty until the certificate is next checked.
   final String certificateStatus;
 
+  /// DNS records the domain was last verified against, with what DNS returned for each. The CAA record, when listed, is required. CNAME, A and AAAA records are alternatives: the domain is verified when any one of them is. A TXT ownership record is listed once another project tried to add the domain: while it is required, the domain verifies only when the TXT record also resolves to this project. Empty until the domain is first checked.
+  final List<ProxyRuleRecord>? records;
+
   /// Ingress protocol for the rule.
   final enums.ProxyRuleProtocol protocol;
 
@@ -74,6 +77,7 @@ class ProxyRule implements Model {
     required this.renewAt,
     required this.expireAt,
     required this.certificateStatus,
+    this.records,
     required this.protocol,
   });
   factory ProxyRule.fromMap(
@@ -124,6 +128,11 @@ class ProxyRule implements Model {
       renewAt: map['renewAt'].toString(),
       expireAt: map['expireAt'].toString(),
       certificateStatus: map['certificateStatus'].toString(),
+      records: map['records'] != null
+          ? List<ProxyRuleRecord>.from(
+              map['records'].map((p) => ProxyRuleRecord.fromMap(p)),
+            )
+          : null,
       protocol: enums.ProxyRuleProtocol.values.firstWhere(
         (e) => e.value == map['protocol'],
       ),
@@ -150,6 +159,7 @@ class ProxyRule implements Model {
       "renewAt": renewAt,
       "expireAt": expireAt,
       "certificateStatus": certificateStatus,
+      "records": records?.map((p) => p.toMap()).toList(),
       "protocol": protocol.value,
     };
   }

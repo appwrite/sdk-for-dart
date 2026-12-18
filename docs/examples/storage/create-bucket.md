@@ -16,7 +16,7 @@ models.Bucket result = await storage.createBucket(
     permissions: [Permission.read(Role.any())], // (optional)
     fileSecurity: false, // (optional)
     enabled: false, // (optional)
-    maximumFileSize: 1, // (optional)
+    maximumFileSize: 0, // (optional)
     allowedFileExtensions: [], // (optional)
     compression: enums.Compression.none, // (optional)
     encryption: false, // (optional)

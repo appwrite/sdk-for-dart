@@ -89,10 +89,16 @@ class Videos extends Service {
 
   /// Get a list of video encode codecs enabled on this instance. Each codec
   /// includes the output formats it may be packaged into.
-  Future<models.VideoCodecList> listCodecs() async {
+  Future<models.VideoCodecList> listCodecs({
+    List<String>? queries,
+    bool? total,
+  }) async {
     final String apiPath = '/videos/codecs';
 
-    final Map<String, dynamic> apiParams = {};
+    final Map<String, dynamic> apiParams = {
+      if (queries != null) 'queries': queries,
+      if (total != null) 'total': total,
+    };
 
     final Map<String, String> apiHeaders = {
       'X-Appwrite-Project': client.config['project'] ?? '',

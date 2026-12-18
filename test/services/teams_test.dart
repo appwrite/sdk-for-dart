@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -119,6 +136,7 @@ void main() {
         'name': "VIP",
         'total': 7,
         'prefs': <String, dynamic>{},
+        'ssoRequired': true,
       };
 
       when(
@@ -161,6 +179,7 @@ void main() {
         'name': "VIP",
         'total': 7,
         'prefs': <String, dynamic>{},
+        'ssoRequired': true,
       };
 
       when(
@@ -197,6 +216,7 @@ void main() {
         'name': "VIP",
         'total': 7,
         'prefs': <String, dynamic>{},
+        'ssoRequired': true,
       };
 
       when(
@@ -782,6 +802,472 @@ void main() {
         "prefs": isA<Map>(),
       });
       expect(response, isA<models.Preferences>());
+    });
+
+    test('test method listSSODomains()', () async {
+      final Map<String, dynamic> data = {
+        'total': 5,
+        'domains': [],
+      };
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.listSSODomains(
+        teamId: "<TEAM_ID>",
+        queries: [],
+        total: false,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/teams/%3CTEAM_ID%3E/sso/domains",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "queries": isA<List>(),
+        "total": false,
+      });
+      expect(response, isA<models.SsoDomainList>());
+    });
+
+    test('test method createSSODomain()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'teamId': "5e5ea5c16897e",
+        'domain': "example.com",
+        'status': "verified",
+        'recordName': "_5e5ea5c15117e.example.com",
+        'recordValue': "team:5e5ea5c16897e",
+      };
+
+      when(
+        client.call(
+          HttpMethod.post,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.createSSODomain(
+        teamId: "<TEAM_ID>",
+        domain: "example.com",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.post,
+          path: "/teams/%3CTEAM_ID%3E/sso/domains",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "domain": "example.com",
+      });
+      expect(response, isA<models.SsoDomain>());
+    });
+
+    test('test method getSSODomain()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'teamId': "5e5ea5c16897e",
+        'domain': "example.com",
+        'status': "verified",
+        'recordName': "_5e5ea5c15117e.example.com",
+        'recordValue': "team:5e5ea5c16897e",
+      };
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.getSSODomain(
+        teamId: "<TEAM_ID>",
+        domainId: "<DOMAIN_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/teams/%3CTEAM_ID%3E/sso/domains/%3CDOMAIN_ID%3E",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+      expect(response, isA<models.SsoDomain>());
+    });
+
+    test('test method deleteSSODomain()', () async {
+      final data = '';
+
+      when(
+        client.call(
+          HttpMethod.delete,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.deleteSSODomain(
+        teamId: "<TEAM_ID>",
+        domainId: "<DOMAIN_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.delete,
+          path: "/teams/%3CTEAM_ID%3E/sso/domains/%3CDOMAIN_ID%3E",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+    });
+
+    test('test method updateSSODomainStatus()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'teamId': "5e5ea5c16897e",
+        'domain': "example.com",
+        'status': "verified",
+        'recordName': "_5e5ea5c15117e.example.com",
+        'recordValue': "team:5e5ea5c16897e",
+      };
+
+      when(
+        client.call(
+          HttpMethod.patch,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.updateSSODomainStatus(
+        teamId: "<TEAM_ID>",
+        domainId: "<DOMAIN_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.patch,
+          path: "/teams/%3CTEAM_ID%3E/sso/domains/%3CDOMAIN_ID%3E/status",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+      expect(response, isA<models.SsoDomain>());
+    });
+
+    test('test method listSSOProviders()', () async {
+      final Map<String, dynamic> data = {
+        'total': 5,
+        'providers': [],
+      };
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.listSSOProviders(
+        teamId: "<TEAM_ID>",
+        queries: [],
+        total: false,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/teams/%3CTEAM_ID%3E/sso/providers",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "queries": isA<List>(),
+        "total": false,
+      });
+      expect(response, isA<models.SsoProviderList>());
+    });
+
+    test('test method createOidcSsoProvider()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'teamId': "5e5ea5c16897e",
+        'type': "oidc",
+        'name': "Okta",
+        'roles': [],
+        'enabled': true,
+        'oidcClientId': "0oa8k2f9xQe1Vb3Zd5d7",
+        'oidcClientSecretSet': true,
+        'oidcWellKnownURL':
+            "https://example.okta.com/.well-known/openid-configuration",
+        'oidcAuthorizationURL': "",
+        'oidcTokenURL': "",
+        'oidcUserInfoURL': "",
+      };
+
+      when(
+        client.call(
+          HttpMethod.post,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.createOidcSsoProvider(
+        teamId: "<TEAM_ID>",
+        name: "<NAME>",
+        roles: [],
+        clientId: "<CLIENT_ID>",
+        clientSecret: "<CLIENT_SECRET>",
+        wellKnownURL: "wellKnownURL",
+        authorizationURL: "authorizationURL",
+        tokenURL: "tokenURL",
+        userInfoURL: "userInfoURL",
+        enabled: false,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.post,
+          path: "/teams/%3CTEAM_ID%3E/sso/providers/oidc",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "name": "<NAME>",
+        "roles": isA<List>(),
+        "clientId": "<CLIENT_ID>",
+        "clientSecret": "<CLIENT_SECRET>",
+        "wellKnownURL": "wellKnownURL",
+        "authorizationURL": "authorizationURL",
+        "tokenURL": "tokenURL",
+        "userInfoURL": "userInfoURL",
+        "enabled": false,
+      });
+      expect(response, isA<models.SsoProvider>());
+    });
+
+    test('test method updateOidcSsoProvider()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'teamId': "5e5ea5c16897e",
+        'type': "oidc",
+        'name': "Okta",
+        'roles': [],
+        'enabled': true,
+        'oidcClientId': "0oa8k2f9xQe1Vb3Zd5d7",
+        'oidcClientSecretSet': true,
+        'oidcWellKnownURL':
+            "https://example.okta.com/.well-known/openid-configuration",
+        'oidcAuthorizationURL': "",
+        'oidcTokenURL': "",
+        'oidcUserInfoURL': "",
+      };
+
+      when(
+        client.call(
+          HttpMethod.put,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.updateOidcSsoProvider(
+        teamId: "<TEAM_ID>",
+        providerId: "<PROVIDER_ID>",
+        name: "<NAME>",
+        roles: [],
+        clientId: "<CLIENT_ID>",
+        clientSecret: "<CLIENT_SECRET>",
+        wellKnownURL: "wellKnownURL",
+        authorizationURL: "authorizationURL",
+        tokenURL: "tokenURL",
+        userInfoURL: "userInfoURL",
+        enabled: false,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.put,
+          path: "/teams/%3CTEAM_ID%3E/sso/providers/oidc/%3CPROVIDER_ID%3E",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "name": "<NAME>",
+        "roles": isA<List>(),
+        "clientId": "<CLIENT_ID>",
+        "clientSecret": "<CLIENT_SECRET>",
+        "wellKnownURL": "wellKnownURL",
+        "authorizationURL": "authorizationURL",
+        "tokenURL": "tokenURL",
+        "userInfoURL": "userInfoURL",
+        "enabled": false,
+      });
+      expect(response, isA<models.SsoProvider>());
+    });
+
+    test('test method getSSOProvider()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'teamId': "5e5ea5c16897e",
+        'type': "oidc",
+        'name': "Okta",
+        'roles': [],
+        'enabled': true,
+        'oidcClientId': "0oa8k2f9xQe1Vb3Zd5d7",
+        'oidcClientSecretSet': true,
+        'oidcWellKnownURL':
+            "https://example.okta.com/.well-known/openid-configuration",
+        'oidcAuthorizationURL': "",
+        'oidcTokenURL': "",
+        'oidcUserInfoURL': "",
+      };
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.getSSOProvider(
+        teamId: "<TEAM_ID>",
+        providerId: "<PROVIDER_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/teams/%3CTEAM_ID%3E/sso/providers/%3CPROVIDER_ID%3E",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+      expect(response, isA<models.SsoProvider>());
+    });
+
+    test('test method deleteSSOProvider()', () async {
+      final data = '';
+
+      when(
+        client.call(
+          HttpMethod.delete,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.deleteSSOProvider(
+        teamId: "<TEAM_ID>",
+        providerId: "<PROVIDER_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.delete,
+          path: "/teams/%3CTEAM_ID%3E/sso/providers/%3CPROVIDER_ID%3E",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
+    });
+
+    test('test method updateSSORequired()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'name': "VIP",
+        'total': 7,
+        'prefs': <String, dynamic>{},
+        'ssoRequired': true,
+      };
+
+      when(
+        client.call(
+          HttpMethod.patch,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await teams.updateSSORequired(
+        teamId: "<TEAM_ID>",
+        xrequired: false,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.patch,
+          path: "/teams/%3CTEAM_ID%3E/sso/required",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "required": false,
+      });
+      expect(response, isA<models.Team>());
     });
   });
 }

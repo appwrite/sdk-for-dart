@@ -26,7 +26,7 @@ class Bucket implements Model {
   /// Bucket enabled.
   final bool enabled;
 
-  /// Maximum file size supported.
+  /// Maximum file size supported in bytes. A value of 0 uses the server or plan limit.
   final int maximumFileSize;
 
   /// Allowed file extensions.

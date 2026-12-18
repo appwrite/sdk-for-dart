@@ -9,6 +9,7 @@ enum ProjectAuthMethodId {
   jwt(value: "jwt"),
   phone(value: "phone"),
   passkey(value: "passkey"),
+  qr(value: "qr"),
   ldap(value: "ldap");
 
   const ProjectAuthMethodId({required this.value});

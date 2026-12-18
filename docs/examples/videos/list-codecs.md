@@ -9,5 +9,8 @@ Client client = Client()
 
 Videos videos = Videos(client);
 
-models.VideoCodecList result = await videos.listCodecs();
+models.VideoCodecList result = await videos.listCodecs(
+    queries: [], // (optional)
+    total: false, // (optional)
+);
 ```

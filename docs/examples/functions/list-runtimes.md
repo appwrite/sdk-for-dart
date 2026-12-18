@@ -11,5 +11,6 @@ Functions functions = Functions(client);
 
 models.RuntimeList result = await functions.listRuntimes(
     total: false, // (optional)
+    queries: [], // (optional)
 );
 ```

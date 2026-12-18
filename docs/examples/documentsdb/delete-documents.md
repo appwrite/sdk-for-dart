@@ -11,7 +11,9 @@ DocumentsDB documentsDB = DocumentsDB(client);
 await documentsDB.deleteDocuments(
     databaseId: '<DATABASE_ID>',
     collectionId: '<COLLECTION_ID>',
-    queries: ["{\"method\":\"equal\", \"attribute\":\"\$id\", \"values\":[\"<DOCUMENT_ID>\"]}"], // (optional)
+    queries: [
+        Query.equal('\$id', '<DOCUMENT_ID>'),
+    ], // (optional)
     transactionId: '<TRANSACTION_ID>', // (optional)
 );
 ```

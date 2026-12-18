@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -142,6 +159,9 @@ void main() {
         'providerBranch': "main",
         'providerRootDirectory': "sites/helloWorld",
         'providerSilentMode': true,
+        'providerComments': true,
+        'providerDeployments': true,
+        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -189,6 +209,9 @@ void main() {
         deploymentRetention: 1,
         scopes: [enums.ProjectKeyScopes.projectRead],
         description: "<DESCRIPTION>",
+        providerComments: false,
+        providerDeployments: false,
+        providerStatuses: false,
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -225,6 +248,9 @@ void main() {
         "deploymentRetention": 1,
         "scopes": isA<List>(),
         "description": "<DESCRIPTION>",
+        "providerComments": false,
+        "providerDeployments": false,
+        "providerStatuses": false,
       });
       expect(response, isA<models.Site>());
     });
@@ -247,6 +273,7 @@ void main() {
 
       final response = await sites.listFrameworks(
         total: false,
+        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -259,6 +286,7 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
+        "queries": isA<List>(),
       });
       expect(response, isA<models.FrameworkList>());
     });
@@ -330,6 +358,9 @@ void main() {
         'providerBranch': "main",
         'providerRootDirectory': "sites/helloWorld",
         'providerSilentMode': true,
+        'providerComments': true,
+        'providerDeployments': true,
+        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -398,6 +429,9 @@ void main() {
         'providerBranch': "main",
         'providerRootDirectory': "sites/helloWorld",
         'providerSilentMode': true,
+        'providerComments': true,
+        'providerDeployments': true,
+        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -445,6 +479,9 @@ void main() {
         deploymentRetention: 1,
         scopes: [enums.ProjectKeyScopes.projectRead],
         description: "<DESCRIPTION>",
+        providerComments: false,
+        providerDeployments: false,
+        providerStatuses: false,
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -480,6 +517,9 @@ void main() {
         "deploymentRetention": 1,
         "scopes": isA<List>(),
         "description": "<DESCRIPTION>",
+        "providerComments": false,
+        "providerDeployments": false,
+        "providerStatuses": false,
       });
       expect(response, isA<models.Site>());
     });
@@ -543,6 +583,9 @@ void main() {
         'providerBranch': "main",
         'providerRootDirectory': "sites/helloWorld",
         'providerSilentMode': true,
+        'providerComments': true,
+        'providerDeployments': true,
+        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -614,6 +657,9 @@ void main() {
         'providerBranch': "main",
         'providerRootDirectory': "sites/helloWorld",
         'providerSilentMode': true,
+        'providerComments': true,
+        'providerDeployments': true,
+        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",

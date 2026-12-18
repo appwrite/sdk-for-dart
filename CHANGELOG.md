@@ -1,5 +1,29 @@
 # Change Log
 
+## 33.0.0
+
+* Breaking: Updated the `X-Appwrite-Response-Format` header to `2.8.1`, matching Appwrite 2.8
+* Breaking: Removed `poolerCpuRequest`, `poolerCpuLimit`, `poolerMemoryRequest` and `poolerMemoryLimit` from `mysql.updatePooler`, `postgresql.updatePooler` and the `DedicatedDatabasePooler` model
+* Added: `goalId` on `analytics.listMetrics`
+* Added: `password`, `attempts` and `attemptsInterval` on `waf.createChallengeRule` and `waf.updateChallengeRule`
+* Added: `logs` service to list and get function and site runtime logs
+* Added: `sandboxes` service to create, fork and manage sandboxes, their ports, processes and files
+* Added: QR code sign-in with `account.createQRToken`, `getQRToken`, `getQRTokenStatus` and `updateQRTokenStatus`
+* Added: analytics goals with `analytics.createGoal`, `getGoal`, `listGoals`, `updateGoal` and `deleteGoal`
+* Added: team single sign-on with SSO domain and OIDC provider methods and `teams.updateSSORequired`
+* Added: `apps.getUsage`, `domains.getPrivacy`, `domains.updatePrivacy` and `domains.createRegistrantVerification`
+* Added: `functions.listFrameworks` and `framework` on `functions.create` and `functions.update`
+* Added: Telnyx SMS provider methods and `mutableContent` on push messages
+* Added: Bird, Clerk and Supabase OAuth2 providers with `project.updateOAuth2Bird`, `updateOAuth2Clerk` and `updateOAuth2Supabase`
+* Added: `queries` on `functions.listRuntimes`, `sites.listFrameworks`, the `locale` list methods and `videos.listCodecs`
+* Added: `stream` on the client for endpoints that answer with server-sent events
+* Added: Deno 1.21, 1.24 and 1.35, .NET 11, Java 27 and Kotlin 2.5 runtimes
+* Added: location and network fields on `Session`, `buildStartedAt` on `Deployment` and `framework` on `Function`
+* Updated: `ttl`, `priority`, `weight` and `port` are optional on the domain record methods
+* Updated: `avatars.deletePhoto` accepts an optional `userId`
+* Added: optional `userId` on `avatars.updatePhoto` to set another user's photo
+* Updated: update methods in `databases`, `documentsDB`, `tablesDB`, `vectorsDB`, `storage.updateBucket` and `webhooks.update` accept null for `enabled` and similar flags
+
 ## 32.0.0
 
 * Breaking: Replaced `userId` with `tokenId` on `createSession` and `updateRecoveryOTP`. Token creation returned the existing account's ID, revealing whether an email or phone was registered; tokens are now redeemed by their own `$id`

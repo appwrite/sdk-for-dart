@@ -38,6 +38,10 @@ abstract class ClientBase implements Client {
   @override
   ClientBase setForwardedUserAgent(value);
 
+  /// The IP address of the client that made the request
+  @override
+  ClientBase setForwardedIP(value);
+
   /// The user cookie to authenticate with. Used by SDKs that forward an incoming Cookie header in server-side runtimes.
   @override
   ClientBase setCookie(value);

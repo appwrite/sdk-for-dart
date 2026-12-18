@@ -11,5 +11,6 @@ Locale locale = Locale(client);
 
 models.LocaleCodeList result = await locale.listCodes(
     total: false, // (optional)
+    queries: [], // (optional)
 );
 ```

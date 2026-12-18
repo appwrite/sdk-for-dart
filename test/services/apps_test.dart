@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -136,6 +153,7 @@ void main() {
         'userId': "5e5ea5c16897e",
         'installationScopes': [],
         'installationRedirectUrl': "https://example.com/setup",
+        'installs': 12,
         'secrets': [],
       };
 
@@ -290,6 +308,7 @@ void main() {
         'userId': "5e5ea5c16897e",
         'installationScopes': [],
         'installationRedirectUrl': "https://example.com/setup",
+        'installs': 12,
         'secrets': [],
       };
 
@@ -346,6 +365,7 @@ void main() {
         'userId': "5e5ea5c16897e",
         'installationScopes': [],
         'installationRedirectUrl': "https://example.com/setup",
+        'installs': 12,
         'secrets': [],
       };
 
@@ -756,6 +776,7 @@ void main() {
         'userId': "5e5ea5c16897e",
         'installationScopes': [],
         'installationRedirectUrl': "https://example.com/setup",
+        'installs': 12,
         'secrets': [],
       };
 
@@ -959,6 +980,7 @@ void main() {
         'userId': "5e5ea5c16897e",
         'installationScopes': [],
         'installationRedirectUrl': "https://example.com/setup",
+        'installs': 12,
         'secrets': [],
       };
 
@@ -1017,6 +1039,44 @@ void main() {
         ),
       ).captured.single;
       expect(params, isEmpty);
+    });
+
+    test('test method getUsage()', () async {
+      final Map<String, dynamic> data = {
+        'range': "30d",
+        'installationsTotal': 0,
+        'usersTotal': 0,
+        'installations': [],
+        'users': [],
+      };
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await apps.getUsage(
+        appId: "<APP_ID>",
+        range: enums.UsageRange.twentyFourHours,
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/apps/%3CAPP_ID%3E/usage",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "range": enums.UsageRange.twentyFourHours.value,
+      });
+      expect(response, isA<models.UsageApp>());
     });
   });
 }

@@ -28,12 +28,16 @@ void main() {
         timeout: 300,
         entrypoint: "index.js",
         commands: "npm install",
+        framework: "express",
         version: "v2",
         installationId: "6m40at4ejk5h2u9s1hboo",
         providerRepositoryId: "appwrite",
         providerBranch: "main",
         providerRootDirectory: "functions/helloWorld",
         providerSilentMode: true,
+        providerComments: true,
+        providerDeployments: true,
+        providerStatuses: true,
         providerBranches: [],
         providerPaths: [],
         buildSpecification: "s-1vcpu-512mb",
@@ -70,12 +74,16 @@ void main() {
       expect(result.timeout, 300);
       expect(result.entrypoint, "index.js");
       expect(result.commands, "npm install");
+      expect(result.framework, "express");
       expect(result.version, "v2");
       expect(result.installationId, "6m40at4ejk5h2u9s1hboo");
       expect(result.providerRepositoryId, "appwrite");
       expect(result.providerBranch, "main");
       expect(result.providerRootDirectory, "functions/helloWorld");
       expect(result.providerSilentMode, true);
+      expect(result.providerComments, true);
+      expect(result.providerDeployments, true);
+      expect(result.providerStatuses, true);
       expect(result.providerBranches, []);
       expect(result.providerPaths, []);
       expect(result.buildSpecification, "s-1vcpu-512mb");

@@ -31,6 +31,23 @@ class MockClient extends Mock implements Client {
   }
 
   @override
+  Stream<StreamEvent> stream(
+    HttpMethod? method, {
+    String? path = '',
+    Map<String, String>? headers = const {},
+    Map<String, dynamic>? params = const {},
+  }) {
+    return super.noSuchMethod(
+      Invocation.method(#stream, [method], {
+        #path: path,
+        #headers: headers,
+        #params: params,
+      }),
+      returnValue: Stream<StreamEvent>.empty(),
+    );
+  }
+
+  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -362,6 +379,7 @@ void main() {
 
       final response = await avatars.updatePhoto(
         file: InputFile.fromPath(path: './image.png'),
+        userId: "<USER_ID>",
       );
       final Map<String, dynamic> params = verify(
         client.chunkedUpload(
@@ -375,6 +393,7 @@ void main() {
       ).captured.single;
       expect(params, {
         "file": isA<InputFile>(),
+        "userId": "<USER_ID>",
       });
       expect(response, isA<models.Account>());
     });
@@ -392,7 +411,9 @@ void main() {
         ),
       ).thenAnswer((_) async => Response(data: data));
 
-      final response = await avatars.deletePhoto();
+      final response = await avatars.deletePhoto(
+        userId: "<USER_ID>",
+      );
       final Map<String, dynamic> params = verify(
         client.call(
           HttpMethod.delete,
@@ -402,7 +423,9 @@ void main() {
           responseType: anyNamed('responseType'),
         ),
       ).captured.single;
-      expect(params, isEmpty);
+      expect(params, {
+        "userId": "<USER_ID>",
+      });
     });
 
     test('test method getQR()', () async {
@@ -509,6 +532,114 @@ void main() {
         "output": enums.ImageFormat.jpeg.value,
       });
       expect(response, isA<Uint8List>());
+    });
+
+    test('test method getTeamPhoto()', () async {
+      final Uint8List data = Uint8List.fromList([]);
+
+      when(
+        client.call(
+          HttpMethod.get,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await avatars.getTeamPhoto(
+        teamId: "<TEAM_ID>",
+        width: 1,
+        height: 1,
+        quality: 1,
+        output: "png",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.get,
+          path: "/avatars/teams/%3CTEAM_ID%3E/photo",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, {
+        "width": 1,
+        "height": 1,
+        "quality": 1,
+        "output": "png",
+      });
+      expect(response, isA<Uint8List>());
+    });
+
+    test('test method updateTeamPhoto()', () async {
+      final Map<String, dynamic> data = {
+        '\$id': "5e5ea5c16897e",
+        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
+        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
+        'name': "VIP",
+        'total': 7,
+        'prefs': <String, dynamic>{},
+        'ssoRequired': true,
+      };
+
+      when(
+        client.chunkedUpload(
+          path: anyNamed('path'),
+          params: anyNamed('params'),
+          paramName: anyNamed('paramName'),
+          idParamName: anyNamed('idParamName'),
+          headers: anyNamed('headers'),
+          method: anyNamed('method'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await avatars.updateTeamPhoto(
+        teamId: "<TEAM_ID>",
+        file: InputFile.fromPath(path: './image.png'),
+      );
+      final Map<String, dynamic> params = verify(
+        client.chunkedUpload(
+          path: "/avatars/teams/%3CTEAM_ID%3E/photo",
+          params: captureAnyNamed('params'),
+          paramName: anyNamed('paramName'),
+          idParamName: anyNamed('idParamName'),
+          headers: anyNamed('headers'),
+          method: HttpMethod.put,
+        ),
+      ).captured.single;
+      expect(params, {
+        "file": isA<InputFile>(),
+      });
+      expect(response, isA<models.Team>());
+    });
+
+    test('test method deleteTeamPhoto()', () async {
+      final data = '';
+
+      when(
+        client.call(
+          HttpMethod.delete,
+          path: anyNamed('path'),
+          headers: anyNamed('headers'),
+          params: anyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).thenAnswer((_) async => Response(data: data));
+
+      final response = await avatars.deleteTeamPhoto(
+        teamId: "<TEAM_ID>",
+      );
+      final Map<String, dynamic> params = verify(
+        client.call(
+          HttpMethod.delete,
+          path: "/avatars/teams/%3CTEAM_ID%3E/photo",
+          headers: anyNamed('headers'),
+          params: captureAnyNamed('params'),
+          responseType: anyNamed('responseType'),
+        ),
+      ).captured.single;
+      expect(params, isEmpty);
     });
   });
 }

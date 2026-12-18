@@ -89,6 +89,15 @@ class Site implements Model {
   /// Is VCS (Version Control System) connection is in silent mode? When in silence mode, no comments will be posted on the repository pull or merge requests
   final bool providerSilentMode;
 
+  /// Whether a build summary is posted on pull requests. Commit statuses are still reported when disabled.
+  final bool providerComments;
+
+  /// Whether pushes that match the branch and path rules are deployed automatically.
+  final bool providerDeployments;
+
+  /// Whether the build status is reported on each commit.
+  final bool providerStatuses;
+
   /// List of branch name patterns that trigger automatic deployments. Supports glob wildcards. Empty list deploys on all branches.
   final List<String> providerBranches;
 
@@ -146,6 +155,9 @@ class Site implements Model {
     required this.providerBranch,
     required this.providerRootDirectory,
     required this.providerSilentMode,
+    required this.providerComments,
+    required this.providerDeployments,
+    required this.providerStatuses,
     required this.providerBranches,
     required this.providerPaths,
     required this.buildSpecification,
@@ -189,6 +201,9 @@ class Site implements Model {
       'providerBranch': "",
       'providerRootDirectory': "",
       'providerSilentMode': false,
+      'providerComments': true,
+      'providerDeployments': true,
+      'providerStatuses': true,
       'providerBranches': [],
       'providerPaths': [],
       'buildSpecification': "s-1vcpu-512mb",
@@ -231,6 +246,9 @@ class Site implements Model {
       providerBranch: map['providerBranch'].toString(),
       providerRootDirectory: map['providerRootDirectory'].toString(),
       providerSilentMode: map['providerSilentMode'],
+      providerComments: map['providerComments'],
+      providerDeployments: map['providerDeployments'],
+      providerStatuses: map['providerStatuses'],
       providerBranches: List.from(map['providerBranches'] ?? []),
       providerPaths: List.from(map['providerPaths'] ?? []),
       buildSpecification: map['buildSpecification'].toString(),
@@ -275,6 +293,9 @@ class Site implements Model {
       "providerBranch": providerBranch,
       "providerRootDirectory": providerRootDirectory,
       "providerSilentMode": providerSilentMode,
+      "providerComments": providerComments,
+      "providerDeployments": providerDeployments,
+      "providerStatuses": providerStatuses,
       "providerBranches": providerBranches,
       "providerPaths": providerPaths,
       "buildSpecification": buildSpecification,

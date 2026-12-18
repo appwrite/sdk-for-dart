@@ -11,5 +11,6 @@ Locale locale = Locale(client);
 
 models.LanguageList result = await locale.listLanguages(
     total: false, // (optional)
+    queries: [], // (optional)
 );
 ```

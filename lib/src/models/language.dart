@@ -5,7 +5,7 @@ class Language implements Model {
   /// Language name.
   final String name;
 
-  /// Language two-character ISO 639-1 codes.
+  /// Language two-character ISO 639-1 code, or three-character ISO 639-2 code for languages without one, such as `sgn` for sign languages.
   final String code;
 
   /// Language native name.
