@@ -31,23 +31,6 @@ class MockClient extends Mock implements Client {
   }
 
   @override
-  Stream<StreamEvent> stream(
-    HttpMethod? method, {
-    String? path = '',
-    Map<String, String>? headers = const {},
-    Map<String, dynamic>? params = const {},
-  }) {
-    return super.noSuchMethod(
-      Invocation.method(#stream, [method], {
-        #path: path,
-        #headers: headers,
-        #params: params,
-      }),
-      returnValue: Stream<StreamEvent>.empty(),
-    );
-  }
-
-  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -1467,46 +1450,6 @@ void main() {
       expect(response, isA<models.OAuth2Autodesk>());
     });
 
-    test('test method updateOAuth2Bird()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "github",
-        'enabled': true,
-        'clientId': "oac_01m7sv000000000000008r9qt6",
-        'clientSecret': "D6XGgt0000000000000000000000000000000l7JvQ8",
-      };
-
-      when(
-        client.call(
-          HttpMethod.patch,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await project.updateOAuth2Bird(
-        clientId: "<CLIENT_ID>",
-        clientSecret: "<CLIENT_SECRET>",
-        enabled: false,
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.patch,
-          path: "/project/oauth2/bird",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "clientId": "<CLIENT_ID>",
-        "clientSecret": "<CLIENT_SECRET>",
-        "enabled": false,
-      });
-      expect(response, isA<models.OAuth2Bird>());
-    });
-
     test('test method updateOAuth2Bitbucket()', () async {
       final Map<String, dynamic> data = {
         '\$id': "github",
@@ -1625,49 +1568,6 @@ void main() {
         "enabled": false,
       });
       expect(response, isA<models.OAuth2Box>());
-    });
-
-    test('test method updateOAuth2Clerk()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "github",
-        'enabled': true,
-        'clientId': "0000000000000000",
-        'clientSecret': "00000000000000000000000000000000",
-        'endpoint': "clerk.example.com",
-      };
-
-      when(
-        client.call(
-          HttpMethod.patch,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await project.updateOAuth2Clerk(
-        clientId: "<CLIENT_ID>",
-        clientSecret: "<CLIENT_SECRET>",
-        endpoint: "<ENDPOINT>",
-        enabled: false,
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.patch,
-          path: "/project/oauth2/clerk",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "clientId": "<CLIENT_ID>",
-        "clientSecret": "<CLIENT_SECRET>",
-        "endpoint": "<ENDPOINT>",
-        "enabled": false,
-      });
-      expect(response, isA<models.OAuth2Clerk>());
     });
 
     test('test method updateOAuth2Cloudflare()', () async {
@@ -3311,46 +3211,6 @@ void main() {
         "enabled": false,
       });
       expect(response, isA<models.OAuth2Stripe>());
-    });
-
-    test('test method updateOAuth2Supabase()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "github",
-        'enabled': true,
-        'clientId': "00000000-0000-0000-0000-000000000000",
-        'clientSecret': "00000000000000000000000000000000",
-      };
-
-      when(
-        client.call(
-          HttpMethod.patch,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await project.updateOAuth2Supabase(
-        clientId: "<CLIENT_ID>",
-        clientSecret: "<CLIENT_SECRET>",
-        enabled: false,
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.patch,
-          path: "/project/oauth2/supabase",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "clientId": "<CLIENT_ID>",
-        "clientSecret": "<CLIENT_SECRET>",
-        "enabled": false,
-      });
-      expect(response, isA<models.OAuth2Supabase>());
     });
 
     test('test method updateOAuth2TikTok()', () async {
@@ -6098,10 +5958,8 @@ void main() {
 
     test('test method getPolicy()', () async {
       final Map<String, dynamic> data = {
-        'retention': true,
-        'regions': [],
-        'training': true,
-        '\$id': "ai-data",
+        'enabled': true,
+        '\$id': "account-devices",
       };
 
       when(
@@ -6127,7 +5985,7 @@ void main() {
         ),
       ).captured.single;
       expect(params, isEmpty);
-      expect(response, isA<models.PolicyAiData>());
+      expect(response, isA<models.PolicyAccountDevices>());
     });
 
     test('test method getPrefs()', () async {

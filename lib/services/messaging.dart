@@ -174,7 +174,6 @@ class Messaging extends Service {
     bool? critical,
     enums.MessagePriority? priority,
     String? channelId,
-    bool? mutableContent,
   }) async {
     final String apiPath = '/messaging/messages/push';
 
@@ -199,7 +198,6 @@ class Messaging extends Service {
       if (critical != null) 'critical': critical,
       if (priority != null) 'priority': priority?.value,
       if (channelId != null) 'channelId': channelId,
-      if (mutableContent != null) 'mutableContent': mutableContent,
     };
 
     final Map<String, String> apiHeaders = {
@@ -242,7 +240,6 @@ class Messaging extends Service {
     bool? critical,
     enums.MessagePriority? priority,
     String? channelId,
-    bool? mutableContent,
   }) async {
     if (messageId.isEmpty) {
       throw AppwriteException(
@@ -275,7 +272,6 @@ class Messaging extends Service {
       if (critical != null) 'critical': critical,
       if (priority != null) 'priority': priority?.value,
       if (channelId != null) 'channelId': channelId,
-      if (mutableContent != null) 'mutableContent': mutableContent,
     };
 
     final Map<String, String> apiHeaders = {
@@ -1923,83 +1919,6 @@ class Messaging extends Service {
       if (name != null) 'name': name,
       if (enabled != null) 'enabled': enabled,
       if (customerId != null) 'customerId': customerId,
-      if (apiKey != null) 'apiKey': apiKey,
-      if (from != null) 'from': from,
-    };
-
-    final Map<String, String> apiHeaders = {
-      'X-Appwrite-Project': client.config['project'] ?? '',
-      'content-type': 'application/json',
-      'accept': 'application/json',
-    };
-
-    final res = await client.call(
-      HttpMethod.patch,
-      path: apiPath,
-      params: apiParams,
-      headers: apiHeaders,
-    );
-
-    return models.Provider.fromMap(res.data);
-  }
-
-  /// Create a new Telnyx provider.
-  Future<models.Provider> createTelnyxProvider({
-    required String providerId,
-    required String name,
-    String? from,
-    String? apiKey,
-    bool? enabled,
-  }) async {
-    final String apiPath = '/messaging/providers/telnyx';
-
-    final Map<String, dynamic> apiParams = {
-      'providerId': providerId,
-      'name': name,
-      if (from != null) 'from': from,
-      if (apiKey != null) 'apiKey': apiKey,
-      if (enabled != null) 'enabled': enabled,
-    };
-
-    final Map<String, String> apiHeaders = {
-      'X-Appwrite-Project': client.config['project'] ?? '',
-      'content-type': 'application/json',
-      'accept': 'application/json',
-    };
-
-    final res = await client.call(
-      HttpMethod.post,
-      path: apiPath,
-      params: apiParams,
-      headers: apiHeaders,
-    );
-
-    return models.Provider.fromMap(res.data);
-  }
-
-  /// Update the Telnyx provider.
-  Future<models.Provider> updateTelnyxProvider({
-    required String providerId,
-    String? name,
-    bool? enabled,
-    String? apiKey,
-    String? from,
-  }) async {
-    if (providerId.isEmpty) {
-      throw AppwriteException(
-        'Missing required parameter: "providerId"',
-      );
-    }
-
-    final String apiPath =
-        '/messaging/providers/telnyx/{providerId}'.replaceAll(
-      '{providerId}',
-      _encodePath(providerId),
-    );
-
-    final Map<String, dynamic> apiParams = {
-      if (name != null) 'name': name,
-      if (enabled != null) 'enabled': enabled,
       if (apiKey != null) 'apiKey': apiKey,
       if (from != null) 'from': from,
     };

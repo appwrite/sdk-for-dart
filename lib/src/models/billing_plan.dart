@@ -32,9 +32,6 @@ class BillingPlan implements Model {
   /// Screenshots generated
   final int screenshotsGenerated;
 
-  /// Code review credits included per month
-  final int reviewCredits;
-
   /// Members
   final int? members;
 
@@ -119,9 +116,6 @@ class BillingPlan implements Model {
   /// Custom domains
   final int domains;
 
-  /// Analytics properties per project. 0 means unlimited.
-  final int analyticsProperties;
-
   /// Activity log days
   final int? activityLogs;
 
@@ -139,33 +133,6 @@ class BillingPlan implements Model {
 
   /// Alert threshold percentage
   final int alertLimit;
-
-  /// Maximum usage monitors per project. 0 means unlimited.
-  final int monitors;
-
-  /// Maximum synthetic checks (HTTP, DNS, TCP and SMTP monitors) per organization. 0 means unlimited; checks past the included ones are billed through the probes addon.
-  final int probes;
-
-  /// Does the plan allow synthetic checks (HTTP, DNS, TCP and SMTP monitors) or only usage and budget monitors.
-  final bool monitorsAllowProbes;
-
-  /// Seconds between usage monitor evaluations.
-  final int alertInterval;
-
-  /// Shortest seconds between two checks of a synthetic check. 0 means the plan sets no minimum.
-  final int probeInterval;
-
-  /// Maximum escalations per organization. 0 means unlimited.
-  final int escalations;
-
-  /// Maximum steps per escalation. 0 means unlimited.
-  final int escalationSteps;
-
-  /// Most times an escalation&#039;s steps run again. Null when the plan does not cap repeats.
-  final int? escalationRepeat;
-
-  /// Days resolved alerts are kept. 0 means they are kept indefinitely.
-  final int alertRetention;
 
   /// Additional resources. Null when the plan does not support usage billing.
   final UsageBillingPlan? usage;
@@ -214,9 +181,6 @@ class BillingPlan implements Model {
 
   /// Does plan support dedicated databases.
   final bool supportsDedicatedDatabases;
-
-  /// Does plan support the AI service.
-  final bool supportsAI;
 
   /// Does plan support blocking disposable email addresses.
   final bool supportsDisposableEmailValidation;
@@ -286,7 +250,6 @@ class BillingPlan implements Model {
     required this.storage,
     required this.imageTransformations,
     required this.screenshotsGenerated,
-    required this.reviewCredits,
     this.members,
     required this.webhooks,
     required this.wafRules,
@@ -315,22 +278,12 @@ class BillingPlan implements Model {
     required this.topics,
     required this.authPhone,
     required this.domains,
-    required this.analyticsProperties,
     this.activityLogs,
     required this.usageLogs,
     this.usageLogsIntervals,
     this.usageAggregateOnlyMetrics,
     required this.projectInactivityDays,
     required this.alertLimit,
-    required this.monitors,
-    required this.probes,
-    required this.monitorsAllowProbes,
-    required this.alertInterval,
-    required this.probeInterval,
-    required this.escalations,
-    required this.escalationSteps,
-    this.escalationRepeat,
-    required this.alertRetention,
     this.usage,
     required this.addons,
     required this.budgetCapEnabled,
@@ -347,7 +300,6 @@ class BillingPlan implements Model {
     required this.supportsOrganizationRoles,
     required this.supportsCredits,
     required this.supportsDedicatedDatabases,
-    required this.supportsAI,
     required this.supportsDisposableEmailValidation,
     required this.supportsCanonicalEmailValidation,
     required this.supportsFreeEmailValidation,
@@ -382,7 +334,6 @@ class BillingPlan implements Model {
       'storage': 0,
       'imageTransformations': 0,
       'screenshotsGenerated': 0,
-      'reviewCredits': 0,
       'webhooks': 0,
       'wafRules': 0,
       'environments': 0,
@@ -407,18 +358,9 @@ class BillingPlan implements Model {
       'topics': 0,
       'authPhone': 0,
       'domains': 0,
-      'analyticsProperties': 0,
       'usageLogs': 0,
       'projectInactivityDays': 0,
       'alertLimit': 80,
-      'monitors': 0,
-      'probes': 0,
-      'monitorsAllowProbes': true,
-      'alertInterval': 0,
-      'probeInterval': 0,
-      'escalations': 0,
-      'escalationSteps': 0,
-      'alertRetention': 0,
       'budgetCapEnabled': false,
       'customSmtp': false,
       'emailBranding': false,
@@ -432,7 +374,6 @@ class BillingPlan implements Model {
       'supportsOrganizationRoles': true,
       'supportsCredits': false,
       'supportsDedicatedDatabases': false,
-      'supportsAI': false,
       'supportsDisposableEmailValidation': false,
       'supportsCanonicalEmailValidation': false,
       'supportsFreeEmailValidation': false,
@@ -459,7 +400,6 @@ class BillingPlan implements Model {
       storage: map['storage'],
       imageTransformations: map['imageTransformations'],
       screenshotsGenerated: map['screenshotsGenerated'],
-      reviewCredits: map['reviewCredits'],
       members: map['members'],
       webhooks: map['webhooks'],
       wafRules: map['wafRules'],
@@ -488,7 +428,6 @@ class BillingPlan implements Model {
       topics: map['topics'],
       authPhone: map['authPhone'],
       domains: map['domains'],
-      analyticsProperties: map['analyticsProperties'],
       activityLogs: map['activityLogs'],
       usageLogs: map['usageLogs'],
       usageLogsIntervals: List.from(map['usageLogsIntervals'] ?? []),
@@ -496,15 +435,6 @@ class BillingPlan implements Model {
           List.from(map['usageAggregateOnlyMetrics'] ?? []),
       projectInactivityDays: map['projectInactivityDays'],
       alertLimit: map['alertLimit'],
-      monitors: map['monitors'],
-      probes: map['probes'],
-      monitorsAllowProbes: map['monitorsAllowProbes'],
-      alertInterval: map['alertInterval'],
-      probeInterval: map['probeInterval'],
-      escalations: map['escalations'],
-      escalationSteps: map['escalationSteps'],
-      escalationRepeat: map['escalationRepeat'],
-      alertRetention: map['alertRetention'],
       usage: map['usage'] != null
           ? UsageBillingPlan.fromMap(
               map['usage'],
@@ -527,7 +457,6 @@ class BillingPlan implements Model {
       supportsOrganizationRoles: map['supportsOrganizationRoles'],
       supportsCredits: map['supportsCredits'],
       supportsDedicatedDatabases: map['supportsDedicatedDatabases'],
-      supportsAI: map['supportsAI'],
       supportsDisposableEmailValidation:
           map['supportsDisposableEmailValidation'],
       supportsCanonicalEmailValidation: map['supportsCanonicalEmailValidation'],
@@ -580,7 +509,6 @@ class BillingPlan implements Model {
       "storage": storage,
       "imageTransformations": imageTransformations,
       "screenshotsGenerated": screenshotsGenerated,
-      "reviewCredits": reviewCredits,
       "members": members,
       "webhooks": webhooks,
       "wafRules": wafRules,
@@ -609,22 +537,12 @@ class BillingPlan implements Model {
       "topics": topics,
       "authPhone": authPhone,
       "domains": domains,
-      "analyticsProperties": analyticsProperties,
       "activityLogs": activityLogs,
       "usageLogs": usageLogs,
       "usageLogsIntervals": usageLogsIntervals,
       "usageAggregateOnlyMetrics": usageAggregateOnlyMetrics,
       "projectInactivityDays": projectInactivityDays,
       "alertLimit": alertLimit,
-      "monitors": monitors,
-      "probes": probes,
-      "monitorsAllowProbes": monitorsAllowProbes,
-      "alertInterval": alertInterval,
-      "probeInterval": probeInterval,
-      "escalations": escalations,
-      "escalationSteps": escalationSteps,
-      "escalationRepeat": escalationRepeat,
-      "alertRetention": alertRetention,
       "usage": usage?.toMap(),
       "addons": addons.toMap(),
       "budgetCapEnabled": budgetCapEnabled,
@@ -641,7 +559,6 @@ class BillingPlan implements Model {
       "supportsOrganizationRoles": supportsOrganizationRoles,
       "supportsCredits": supportsCredits,
       "supportsDedicatedDatabases": supportsDedicatedDatabases,
-      "supportsAI": supportsAI,
       "supportsDisposableEmailValidation": supportsDisposableEmailValidation,
       "supportsCanonicalEmailValidation": supportsCanonicalEmailValidation,
       "supportsFreeEmailValidation": supportsFreeEmailValidation,

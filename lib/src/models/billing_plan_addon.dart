@@ -8,17 +8,9 @@ class BillingPlanAddon implements Model {
   /// Addon projects
   final BillingPlanAddonDetails? projects;
 
-  /// Addon synthetic checks
-  final BillingPlanAddonDetails? probes;
-
-  /// Addon on-call responders
-  final BillingPlanAddonDetails? responders;
-
   BillingPlanAddon({
     this.seats,
     this.projects,
-    this.probes,
-    this.responders,
   });
   factory BillingPlanAddon.fromMap(
     Map<String, dynamic> map,
@@ -34,16 +26,6 @@ class BillingPlanAddon implements Model {
               map['projects'],
             )
           : null,
-      probes: map['probes'] != null
-          ? BillingPlanAddonDetails.fromMap(
-              map['probes'],
-            )
-          : null,
-      responders: map['responders'] != null
-          ? BillingPlanAddonDetails.fromMap(
-              map['responders'],
-            )
-          : null,
     );
   }
 
@@ -52,8 +34,6 @@ class BillingPlanAddon implements Model {
     return {
       "seats": seats?.toMap(),
       "projects": projects?.toMap(),
-      "probes": probes?.toMap(),
-      "responders": responders?.toMap(),
     };
   }
 }

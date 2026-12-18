@@ -34,9 +34,6 @@ void main() {
         providerBranch: "main",
         providerRootDirectory: "sites/helloWorld",
         providerSilentMode: true,
-        providerComments: true,
-        providerDeployments: true,
-        providerStatuses: true,
         providerBranches: [],
         providerPaths: [],
         buildSpecification: "s-1vcpu-512mb",
@@ -80,9 +77,6 @@ void main() {
       expect(result.providerBranch, "main");
       expect(result.providerRootDirectory, "sites/helloWorld");
       expect(result.providerSilentMode, true);
-      expect(result.providerComments, true);
-      expect(result.providerDeployments, true);
-      expect(result.providerStatuses, true);
       expect(result.providerBranches, []);
       expect(result.providerPaths, []);
       expect(result.buildSpecification, "s-1vcpu-512mb");

@@ -11,6 +11,5 @@ Locale locale = Locale(client);
 
 models.PhoneList result = await locale.listCountriesPhones(
     total: false, // (optional)
-    queries: [], // (optional)
 );
 ```

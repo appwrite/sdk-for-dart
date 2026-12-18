@@ -32,9 +32,6 @@ class Organization implements Model {
   /// Budget alert percentages whose push notifications are critical.
   final List<int> budgetCritical;
 
-  /// Whether code reviews keep running past the included review credits and bill the extra. When false, reviews stop at the allowance and no extra credits are billed.
-  final bool reviewCreditsOverage;
-
   /// Organization&#039;s billing plan ID.
   final String billingPlan;
 
@@ -113,9 +110,6 @@ class Organization implements Model {
   /// Marked for deletion
   final bool markedForDeletion;
 
-  /// Whether members on the organization&#039;s verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
-  final bool ssoRequired;
-
   /// Product with which the organization is associated (appwrite or imagine)
   final String platform;
 
@@ -133,7 +127,6 @@ class Organization implements Model {
     required this.budgetAlerts,
     required this.budgetNotify,
     required this.budgetCritical,
-    required this.reviewCreditsOverage,
     required this.billingPlan,
     required this.billingPlanId,
     required this.billingPlanDetails,
@@ -160,7 +153,6 @@ class Organization implements Model {
     this.billingPlanDowngrade,
     this.billingTaxId,
     required this.markedForDeletion,
-    required this.ssoRequired,
     required this.platform,
     required this.projects,
   });
@@ -176,13 +168,11 @@ class Organization implements Model {
       'budgetAlerts': [75],
       'budgetNotify': ["owner", "billing"],
       'budgetCritical': [],
-      'reviewCreditsOverage': true,
       'billingPlan': "tier-0",
       'billingPlanId': "tier-0",
       'billingEmail': "",
       'status': "draft",
       'markedForDeletion': false,
-      'ssoRequired': false,
       'platform': "appwrite",
       'projects': [],
       ...map,
@@ -201,7 +191,6 @@ class Organization implements Model {
       budgetAlerts: List.from(map['budgetAlerts'] ?? []),
       budgetNotify: List.from(map['budgetNotify'] ?? []),
       budgetCritical: List.from(map['budgetCritical'] ?? []),
-      reviewCreditsOverage: map['reviewCreditsOverage'],
       billingPlan: map['billingPlan'].toString(),
       billingPlanId: map['billingPlanId'].toString(),
       billingPlanDetails: BillingPlan.fromMap(
@@ -234,7 +223,6 @@ class Organization implements Model {
       billingPlanDowngrade: map['billingPlanDowngrade']?.toString(),
       billingTaxId: map['billingTaxId']?.toString(),
       markedForDeletion: map['markedForDeletion'],
-      ssoRequired: map['ssoRequired'],
       platform: map['platform'].toString(),
       projects: List.from(map['projects'] ?? []),
     );
@@ -253,7 +241,6 @@ class Organization implements Model {
       "budgetAlerts": budgetAlerts,
       "budgetNotify": budgetNotify,
       "budgetCritical": budgetCritical,
-      "reviewCreditsOverage": reviewCreditsOverage,
       "billingPlan": billingPlan,
       "billingPlanId": billingPlanId,
       "billingPlanDetails": billingPlanDetails.toMap(),
@@ -280,7 +267,6 @@ class Organization implements Model {
       "billingPlanDowngrade": billingPlanDowngrade,
       "billingTaxId": billingTaxId,
       "markedForDeletion": markedForDeletion,
-      "ssoRequired": ssoRequired,
       "platform": platform,
       "projects": projects,
     };

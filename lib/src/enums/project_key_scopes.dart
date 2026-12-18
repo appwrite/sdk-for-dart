@@ -135,16 +135,6 @@ enum ProjectKeyScopes {
   oauth2Read(value: "oauth2.read"),
   oauth2Write(value: "oauth2.write"),
   oauth2Introspect(value: "oauth2.introspect"),
-  aiGenerationsRead(value: "ai.generations.read"),
-  aiGenerationsWrite(value: "ai.generations.write"),
-  aiGuardrailsRead(value: "ai.guardrails.read"),
-  aiGuardrailsWrite(value: "ai.guardrails.write"),
-  aiProvidersRead(value: "ai.providers.read"),
-  aiProvidersWrite(value: "ai.providers.write"),
-  gatewayProvidersRead(value: "gateway.providers.read"),
-  gatewayProvidersWrite(value: "gateway.providers.write"),
-  sandboxesRead(value: "sandboxes.read"),
-  sandboxesWrite(value: "sandboxes.write"),
   analyticsRead(value: "analytics.read"),
   analyticsWrite(value: "analytics.write");
 

@@ -31,23 +31,6 @@ class MockClient extends Mock implements Client {
   }
 
   @override
-  Stream<StreamEvent> stream(
-    HttpMethod? method, {
-    String? path = '',
-    Map<String, String>? headers = const {},
-    Map<String, dynamic>? params = const {},
-  }) {
-    return super.noSuchMethod(
-      Invocation.method(#stream, [method], {
-        #path: path,
-        #headers: headers,
-        #params: params,
-      }),
-      returnValue: Stream<StreamEvent>.empty(),
-    );
-  }
-
-  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -153,16 +136,12 @@ void main() {
         'timeout': 300,
         'entrypoint': "index.js",
         'commands': "npm install",
-        'framework': "express",
         'version': "v2",
         'installationId': "6m40at4ejk5h2u9s1hboo",
         'providerRepositoryId': "appwrite",
         'providerBranch': "main",
         'providerRootDirectory': "functions/helloWorld",
         'providerSilentMode': true,
-        'providerComments': true,
-        'providerDeployments': true,
-        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -205,10 +184,6 @@ void main() {
         deploymentRetention: 1,
         interval: 1,
         description: "<DESCRIPTION>",
-        providerComments: false,
-        providerDeployments: false,
-        providerStatuses: false,
-        framework: "framework",
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -244,48 +219,8 @@ void main() {
         "deploymentRetention": 1,
         "interval": 1,
         "description": "<DESCRIPTION>",
-        "providerComments": false,
-        "providerDeployments": false,
-        "providerStatuses": false,
-        "framework": "framework",
       });
       expect(response, isA<models.Func>());
-    });
-
-    test('test method listFrameworks()', () async {
-      final Map<String, dynamic> data = {
-        'total': 5,
-        'frameworks': [],
-      };
-
-      when(
-        client.call(
-          HttpMethod.get,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await functions.listFrameworks(
-        queries: [],
-        total: false,
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.get,
-          path: "/functions/frameworks",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "queries": isA<List>(),
-        "total": false,
-      });
-      expect(response, isA<models.FunctionFrameworkList>());
     });
 
     test('test method listRuntimes()', () async {
@@ -306,7 +241,6 @@ void main() {
 
       final response = await functions.listRuntimes(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -319,7 +253,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.RuntimeList>());
     });
@@ -385,16 +318,12 @@ void main() {
         'timeout': 300,
         'entrypoint': "index.js",
         'commands': "npm install",
-        'framework': "express",
         'version': "v2",
         'installationId': "6m40at4ejk5h2u9s1hboo",
         'providerRepositoryId': "appwrite",
         'providerBranch': "main",
         'providerRootDirectory': "functions/helloWorld",
         'providerSilentMode': true,
-        'providerComments': true,
-        'providerDeployments': true,
-        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -453,16 +382,12 @@ void main() {
         'timeout': 300,
         'entrypoint': "index.js",
         'commands': "npm install",
-        'framework': "express",
         'version': "v2",
         'installationId': "6m40at4ejk5h2u9s1hboo",
         'providerRepositoryId': "appwrite",
         'providerBranch': "main",
         'providerRootDirectory': "functions/helloWorld",
         'providerSilentMode': true,
-        'providerComments': true,
-        'providerDeployments': true,
-        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",
@@ -505,10 +430,6 @@ void main() {
         deploymentRetention: 1,
         interval: 1,
         description: "<DESCRIPTION>",
-        providerComments: false,
-        providerDeployments: false,
-        providerStatuses: false,
-        framework: "framework",
         emailEnabled: false,
       );
       final Map<String, dynamic> params = verify(
@@ -544,10 +465,6 @@ void main() {
         "deploymentRetention": 1,
         "interval": 1,
         "description": "<DESCRIPTION>",
-        "providerComments": false,
-        "providerDeployments": false,
-        "providerStatuses": false,
-        "framework": "framework",
         "emailEnabled": false,
       });
       expect(response, isA<models.Func>());
@@ -606,16 +523,12 @@ void main() {
         'timeout': 300,
         'entrypoint': "index.js",
         'commands': "npm install",
-        'framework': "express",
         'version': "v2",
         'installationId': "6m40at4ejk5h2u9s1hboo",
         'providerRepositoryId': "appwrite",
         'providerBranch': "main",
         'providerRootDirectory': "functions/helloWorld",
         'providerSilentMode': true,
-        'providerComments': true,
-        'providerDeployments': true,
-        'providerStatuses': true,
         'providerBranches': [],
         'providerPaths': [],
         'buildSpecification': "s-1vcpu-512mb",

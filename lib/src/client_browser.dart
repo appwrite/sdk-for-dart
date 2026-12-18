@@ -7,7 +7,6 @@ import 'exception.dart';
 import 'client_base.dart';
 import 'response.dart';
 import 'input_file.dart';
-import 'stream_event.dart';
 import 'upload_progress.dart';
 
 ClientBase createClient({
@@ -34,8 +33,8 @@ class ClientBrowser extends ClientBase with ClientMixin {
       'x-sdk-name': 'Dart',
       'x-sdk-platform': 'server',
       'x-sdk-language': 'dart',
-      'x-sdk-version': '33.0.0',
-      'X-Appwrite-Response-Format': '2.8.1',
+      'x-sdk-version': '32.1.0',
+      'X-Appwrite-Response-Format': '2.7.2',
     };
 
     config = {};
@@ -114,14 +113,6 @@ class ClientBrowser extends ClientBase with ClientMixin {
   ClientBrowser setForwardedUserAgent(value) {
     config['forwardedUserAgent'] = value;
     addHeader('X-Forwarded-User-Agent', value);
-    return this;
-  }
-
-  /// The IP address of the client that made the request
-  @override
-  ClientBrowser setForwardedIP(value) {
-    config['forwardedIP'] = value;
-    addHeader('X-Forwarded-IP', value);
     return this;
   }
 
@@ -388,25 +379,5 @@ class ClientBrowser extends ClientBase with ClientMixin {
       }
       throw AppwriteException(e.toString());
     }
-  }
-
-  @override
-  Stream<StreamEvent> stream(
-    HttpMethod method, {
-    String path = '',
-    Map<String, String> headers = const {},
-    Map<String, dynamic> params = const {},
-  }) {
-    return streamEvents((cancelled) {
-      final request = prepareRequest(
-        method,
-        uri: Uri.parse(_endPoint + path),
-        headers: {..._headers!, ...headers},
-        params: params,
-        abortTrigger: cancelled,
-      );
-
-      return _httpClient.send(request);
-    });
   }
 }

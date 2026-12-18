@@ -7,8 +7,6 @@ void main() {
       final model = AnalyticsMetricList(
         total: 30,
         metrics: [],
-        startAt: "2020-10-15T06:38:00.000+00:00",
-        endAt: "2020-10-15T06:38:00.000+00:00",
       );
 
       final map = model.toMap();
@@ -16,8 +14,6 @@ void main() {
 
       expect(result.total, 30);
       expect(result.metrics, []);
-      expect(result.startAt, "2020-10-15T06:38:00.000+00:00");
-      expect(result.endAt, "2020-10-15T06:38:00.000+00:00");
     });
   });
 }

@@ -14,7 +14,7 @@ models.DnsRecord result = await domains.updateRecordCNAME(
     recordId: '<RECORD_ID>',
     name: '',
     value: '<VALUE>',
-    ttl: 1, // (optional)
+    ttl: 1,
     comment: '<COMMENT>', // (optional)
 );
 ```

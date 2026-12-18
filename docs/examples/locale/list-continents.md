@@ -11,6 +11,5 @@ Locale locale = Locale(client);
 
 models.ContinentList result = await locale.listContinents(
     total: false, // (optional)
-    queries: [], // (optional)
 );
 ```

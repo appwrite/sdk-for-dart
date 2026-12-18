@@ -31,23 +31,6 @@ class MockClient extends Mock implements Client {
   }
 
   @override
-  Stream<StreamEvent> stream(
-    HttpMethod? method, {
-    String? path = '',
-    Map<String, String>? headers = const {},
-    Map<String, dynamic>? params = const {},
-  }) {
-    return super.noSuchMethod(
-      Invocation.method(#stream, [method], {
-        #path: path,
-        #headers: headers,
-        #params: params,
-      }),
-      returnValue: Stream<StreamEvent>.empty(),
-    );
-  }
-
-  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -294,9 +277,6 @@ void main() {
         conditions: [],
         difficulty: 1,
         ttl: 1,
-        password: "password",
-        attempts: 1,
-        attemptsInterval: 1,
         schedule: {},
       );
       final Map<String, dynamic> params = verify(
@@ -320,9 +300,6 @@ void main() {
         "conditions": isA<List>(),
         "difficulty": 1,
         "ttl": 1,
-        "password": "password",
-        "attempts": 1,
-        "attemptsInterval": 1,
         "schedule": isA<Map>(),
       });
       expect(response, isA<models.WafRuleChallenge>());
@@ -371,9 +348,6 @@ void main() {
         conditions: [],
         difficulty: 1,
         ttl: 1,
-        password: "password",
-        attempts: 1,
-        attemptsInterval: 1,
         schedule: {},
       );
       final Map<String, dynamic> params = verify(
@@ -396,9 +370,6 @@ void main() {
         "conditions": isA<List>(),
         "difficulty": 1,
         "ttl": 1,
-        "password": "password",
-        "attempts": 1,
-        "attemptsInterval": 1,
         "schedule": isA<Map>(),
       });
       expect(response, isA<models.WafRuleChallenge>());

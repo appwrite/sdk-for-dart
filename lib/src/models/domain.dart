@@ -35,12 +35,6 @@ class Domain implements Model {
   /// Transfer status for domains being transferred in. Null when the domain is not being transferred.
   final enums.DomainTransferStatusEnum? transferStatus;
 
-  /// Registrant email address that still has to be confirmed. Null when no verification is pending.
-  final String? registrantVerificationEmail;
-
-  /// Date by which the registrant must confirm their email address, in ISO 8601 format. The domain can be suspended once it passes. Null when no verification is pending.
-  final String? registrantVerificationDeadline;
-
   /// Team ID.
   final String teamId;
 
@@ -59,8 +53,6 @@ class Domain implements Model {
     required this.autoRenewal,
     required this.renewalPrice,
     this.transferStatus,
-    this.registrantVerificationEmail,
-    this.registrantVerificationDeadline,
     required this.teamId,
     required this.dnsRecords,
   });
@@ -99,10 +91,6 @@ class Domain implements Model {
               (e) => e.value == map['transferStatus'],
             )
           : null,
-      registrantVerificationEmail:
-          map['registrantVerificationEmail']?.toString(),
-      registrantVerificationDeadline:
-          map['registrantVerificationDeadline']?.toString(),
       teamId: map['teamId'].toString(),
       dnsRecords: List<DnsRecord>.from(
         map['dnsRecords'].map((p) => DnsRecord.fromMap(p)),
@@ -124,8 +112,6 @@ class Domain implements Model {
       "autoRenewal": autoRenewal,
       "renewalPrice": renewalPrice,
       "transferStatus": transferStatus?.value,
-      "registrantVerificationEmail": registrantVerificationEmail,
-      "registrantVerificationDeadline": registrantVerificationDeadline,
       "teamId": teamId,
       "dnsRecords": dnsRecords.map((p) => p.toMap()).toList(),
     };

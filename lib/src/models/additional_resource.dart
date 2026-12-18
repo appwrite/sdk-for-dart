@@ -17,9 +17,6 @@ class AdditionalResource implements Model {
   /// Resource value
   final int value;
 
-  /// Number of base units in one billed unit, such as bytes in a GB. Set only for resources measured in a smaller unit than they are billed in.
-  final int? multiplier;
-
   /// Description on invoice
   final String invoiceDesc;
 
@@ -29,7 +26,6 @@ class AdditionalResource implements Model {
     required this.currency,
     required this.price,
     required this.value,
-    this.multiplier,
     required this.invoiceDesc,
   });
   factory AdditionalResource.fromMap(
@@ -51,7 +47,6 @@ class AdditionalResource implements Model {
       currency: map['currency'].toString(),
       price: map['price'].toDouble(),
       value: map['value'],
-      multiplier: map['multiplier'],
       invoiceDesc: map['invoiceDesc'].toString(),
     );
   }
@@ -64,7 +59,6 @@ class AdditionalResource implements Model {
       "currency": currency,
       "price": price,
       "value": value,
-      "multiplier": multiplier,
       "invoiceDesc": invoiceDesc,
     };
   }

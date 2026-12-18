@@ -16,7 +16,6 @@ void main() {
         storage: 25,
         imageTransformations: 100,
         screenshotsGenerated: 50,
-        reviewCredits: 2000,
         webhooks: 25,
         wafRules: 2,
         environments: 3,
@@ -41,18 +40,9 @@ void main() {
         topics: 1,
         authPhone: 10,
         domains: 5,
-        analyticsProperties: 5,
         usageLogs: 30,
         projectInactivityDays: 7,
         alertLimit: 80,
-        monitors: 25,
-        probes: 1,
-        monitorsAllowProbes: true,
-        alertInterval: 60,
-        probeInterval: 60,
-        escalations: 10,
-        escalationSteps: 10,
-        alertRetention: 90,
         addons: BillingPlanAddon(),
         budgetCapEnabled: true,
         customSmtp: true,
@@ -67,7 +57,6 @@ void main() {
         supportsOrganizationRoles: true,
         supportsCredits: true,
         supportsDedicatedDatabases: true,
-        supportsAI: true,
         supportsDisposableEmailValidation: true,
         supportsCanonicalEmailValidation: true,
         supportsFreeEmailValidation: true,
@@ -78,10 +67,6 @@ void main() {
           baa: true,
           premiumGeoDB: true,
           premiumGeoDBOrg: true,
-          sso: true,
-          ssoOrg: true,
-          backup_recovery: true,
-          ldap: true,
         ),
         deploymentSize: 30,
         buildSize: 2000,
@@ -105,7 +90,6 @@ void main() {
       expect(result.storage, 25);
       expect(result.imageTransformations, 100);
       expect(result.screenshotsGenerated, 50);
-      expect(result.reviewCredits, 2000);
       expect(result.webhooks, 25);
       expect(result.wafRules, 2);
       expect(result.environments, 3);
@@ -130,18 +114,9 @@ void main() {
       expect(result.topics, 1);
       expect(result.authPhone, 10);
       expect(result.domains, 5);
-      expect(result.analyticsProperties, 5);
       expect(result.usageLogs, 30);
       expect(result.projectInactivityDays, 7);
       expect(result.alertLimit, 80);
-      expect(result.monitors, 25);
-      expect(result.probes, 1);
-      expect(result.monitorsAllowProbes, true);
-      expect(result.alertInterval, 60);
-      expect(result.probeInterval, 60);
-      expect(result.escalations, 10);
-      expect(result.escalationSteps, 10);
-      expect(result.alertRetention, 90);
       expect(result.budgetCapEnabled, true);
       expect(result.customSmtp, true);
       expect(result.emailBranding, true);
@@ -155,7 +130,6 @@ void main() {
       expect(result.supportsOrganizationRoles, true);
       expect(result.supportsCredits, true);
       expect(result.supportsDedicatedDatabases, true);
-      expect(result.supportsAI, true);
       expect(result.supportsDisposableEmailValidation, true);
       expect(result.supportsCanonicalEmailValidation, true);
       expect(result.supportsFreeEmailValidation, true);

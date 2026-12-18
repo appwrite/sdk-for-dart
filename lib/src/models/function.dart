@@ -74,9 +74,6 @@ class Func implements Model {
   /// The build command used to build the deployment.
   final String commands;
 
-  /// Web framework the function runs, such as `express`. Empty for a function written for the Appwrite runtime.
-  final String framework;
-
   /// Version of Open Runtimes used for the function.
   final String version;
 
@@ -94,15 +91,6 @@ class Func implements Model {
 
   /// Is VCS (Version Control System) connection is in silent mode? When in silence mode, no comments will be posted on the repository pull or merge requests
   final bool providerSilentMode;
-
-  /// Whether a build summary is posted on pull requests. Commit statuses are still reported when disabled.
-  final bool providerComments;
-
-  /// Whether pushes that match the branch and path rules are deployed automatically.
-  final bool providerDeployments;
-
-  /// Whether the build status is reported on each commit.
-  final bool providerStatuses;
 
   /// List of branch name patterns that trigger automatic deployments. Supports glob wildcards. Empty list deploys on all branches.
   final List<String> providerBranches;
@@ -144,16 +132,12 @@ class Func implements Model {
     required this.timeout,
     required this.entrypoint,
     required this.commands,
-    required this.framework,
     required this.version,
     required this.installationId,
     required this.providerRepositoryId,
     required this.providerBranch,
     required this.providerRootDirectory,
     required this.providerSilentMode,
-    required this.providerComments,
-    required this.providerDeployments,
-    required this.providerStatuses,
     required this.providerBranches,
     required this.providerPaths,
     required this.buildSpecification,
@@ -187,16 +171,12 @@ class Func implements Model {
       'timeout': 15,
       'entrypoint': "",
       'commands': "",
-      'framework': "",
       'version': "v5",
       'installationId': "",
       'providerRepositoryId': "",
       'providerBranch': "",
       'providerRootDirectory': "",
       'providerSilentMode': false,
-      'providerComments': true,
-      'providerDeployments': true,
-      'providerStatuses': true,
       'providerBranches': [],
       'providerPaths': [],
       'buildSpecification': "s-1vcpu-512mb",
@@ -232,16 +212,12 @@ class Func implements Model {
       timeout: map['timeout'],
       entrypoint: map['entrypoint'].toString(),
       commands: map['commands'].toString(),
-      framework: map['framework'].toString(),
       version: map['version'].toString(),
       installationId: map['installationId'].toString(),
       providerRepositoryId: map['providerRepositoryId'].toString(),
       providerBranch: map['providerBranch'].toString(),
       providerRootDirectory: map['providerRootDirectory'].toString(),
       providerSilentMode: map['providerSilentMode'],
-      providerComments: map['providerComments'],
-      providerDeployments: map['providerDeployments'],
-      providerStatuses: map['providerStatuses'],
       providerBranches: List.from(map['providerBranches'] ?? []),
       providerPaths: List.from(map['providerPaths'] ?? []),
       buildSpecification: map['buildSpecification'].toString(),
@@ -277,16 +253,12 @@ class Func implements Model {
       "timeout": timeout,
       "entrypoint": entrypoint,
       "commands": commands,
-      "framework": framework,
       "version": version,
       "installationId": installationId,
       "providerRepositoryId": providerRepositoryId,
       "providerBranch": providerBranch,
       "providerRootDirectory": providerRootDirectory,
       "providerSilentMode": providerSilentMode,
-      "providerComments": providerComments,
-      "providerDeployments": providerDeployments,
-      "providerStatuses": providerStatuses,
       "providerBranches": providerBranches,
       "providerPaths": providerPaths,
       "buildSpecification": buildSpecification,

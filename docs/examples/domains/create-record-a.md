@@ -13,7 +13,7 @@ models.DnsRecord result = await domains.createRecordA(
     domainId: '<DOMAIN_ID>',
     name: '',
     value: '',
-    ttl: 1, // (optional)
+    ttl: 1,
     comment: '<COMMENT>', // (optional)
 );
 ```

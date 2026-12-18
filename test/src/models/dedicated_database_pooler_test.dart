@@ -11,6 +11,10 @@ void main() {
         defaultPoolSize: 25,
         port: 6432,
         readWriteSplitting: true,
+        poolerCpuRequest: "100m",
+        poolerCpuLimit: "200m",
+        poolerMemoryRequest: "64Mi",
+        poolerMemoryLimit: "128Mi",
       );
 
       final map = model.toMap();
@@ -22,6 +26,10 @@ void main() {
       expect(result.defaultPoolSize, 25);
       expect(result.port, 6432);
       expect(result.readWriteSplitting, true);
+      expect(result.poolerCpuRequest, "100m");
+      expect(result.poolerCpuLimit, "200m");
+      expect(result.poolerMemoryRequest, "64Mi");
+      expect(result.poolerMemoryLimit, "128Mi");
     });
   });
 }

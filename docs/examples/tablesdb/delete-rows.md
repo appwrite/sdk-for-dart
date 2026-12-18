@@ -11,9 +11,7 @@ TablesDB tablesDB = TablesDB(client);
 await tablesDB.deleteRows(
     databaseId: '<DATABASE_ID>',
     tableId: '<TABLE_ID>',
-    queries: [
-        Query.equal('\$id', '<ROW_ID>'),
-    ], // (optional)
+    queries: ["{\"method\":\"equal\", \"attribute\":\"\$id\", \"values\":[\"<ROW_ID>\"]}"], // (optional)
     transactionId: '<TRANSACTION_ID>', // (optional)
 );
 ```

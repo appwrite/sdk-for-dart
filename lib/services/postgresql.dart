@@ -1279,6 +1279,10 @@ class Postgresql extends Service {
     int? maxConnections,
     int? defaultPoolSize,
     bool? readWriteSplitting,
+    String? poolerCpuRequest,
+    String? poolerCpuLimit,
+    String? poolerMemoryRequest,
+    String? poolerMemoryLimit,
   }) async {
     if (databaseId.isEmpty) {
       throw AppwriteException(
@@ -1296,6 +1300,11 @@ class Postgresql extends Service {
       if (maxConnections != null) 'maxConnections': maxConnections,
       if (defaultPoolSize != null) 'defaultPoolSize': defaultPoolSize,
       if (readWriteSplitting != null) 'readWriteSplitting': readWriteSplitting,
+      if (poolerCpuRequest != null) 'poolerCpuRequest': poolerCpuRequest,
+      if (poolerCpuLimit != null) 'poolerCpuLimit': poolerCpuLimit,
+      if (poolerMemoryRequest != null)
+        'poolerMemoryRequest': poolerMemoryRequest,
+      if (poolerMemoryLimit != null) 'poolerMemoryLimit': poolerMemoryLimit,
     };
 
     final Map<String, String> apiHeaders = {

@@ -11,6 +11,5 @@ Sites sites = Sites(client);
 
 models.FrameworkList result = await sites.listFrameworks(
     total: false, // (optional)
-    queries: [], // (optional)
 );
 ```

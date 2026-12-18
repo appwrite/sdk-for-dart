@@ -35,45 +35,6 @@ class UsageBillingPlan implements Model {
   /// Credits additional resources
   final AdditionalResource? credits;
 
-  /// Analytics event additional resources
-  final AdditionalResource? analyticsEvents;
-
-  /// Review credit additional resources
-  final AdditionalResource? reviewCredits;
-
-  /// Generated screenshot additional resources
-  final AdditionalResource? screenshotsGenerated;
-
-  /// Database write additional resources
-  final AdditionalResource? databasesWrites;
-
-  /// Database read additional resources
-  final AdditionalResource? databasesReads;
-
-  /// Nomic text embedding token additional resources
-  final AdditionalResource? embeddingsNomicTokens;
-
-  /// MiniLM text embedding token additional resources
-  final AdditionalResource? embeddingsMinilmTokens;
-
-  /// Dedicated database storage additional resources
-  final AdditionalResource? dedicatedDbStorage;
-
-  /// Dedicated database bandwidth additional resources
-  final AdditionalResource? dedicatedDbBandwidth;
-
-  /// Dedicated database replica additional resources
-  final AdditionalResource? dedicatedDbReplica;
-
-  /// Dedicated database cross-region replica additional resources
-  final AdditionalResource? dedicatedDbCrossRegionReplica;
-
-  /// Dedicated database point-in-time recovery additional resources
-  final AdditionalResource? dedicatedDbPitr;
-
-  /// Dedicated database extension additional resources
-  final AdditionalResource? dedicatedDbExtensions;
-
   UsageBillingPlan({
     this.bandwidth,
     this.executions,
@@ -86,19 +47,6 @@ class UsageBillingPlan implements Model {
     this.GBHours,
     this.imageTransformations,
     this.credits,
-    this.analyticsEvents,
-    this.reviewCredits,
-    this.screenshotsGenerated,
-    this.databasesWrites,
-    this.databasesReads,
-    this.embeddingsNomicTokens,
-    this.embeddingsMinilmTokens,
-    this.dedicatedDbStorage,
-    this.dedicatedDbBandwidth,
-    this.dedicatedDbReplica,
-    this.dedicatedDbCrossRegionReplica,
-    this.dedicatedDbPitr,
-    this.dedicatedDbExtensions,
   });
   factory UsageBillingPlan.fromMap(
     Map<String, dynamic> map,
@@ -159,71 +107,6 @@ class UsageBillingPlan implements Model {
               map['credits'],
             )
           : null,
-      analyticsEvents: map['analyticsEvents'] != null
-          ? AdditionalResource.fromMap(
-              map['analyticsEvents'],
-            )
-          : null,
-      reviewCredits: map['reviewCredits'] != null
-          ? AdditionalResource.fromMap(
-              map['reviewCredits'],
-            )
-          : null,
-      screenshotsGenerated: map['screenshotsGenerated'] != null
-          ? AdditionalResource.fromMap(
-              map['screenshotsGenerated'],
-            )
-          : null,
-      databasesWrites: map['databasesWrites'] != null
-          ? AdditionalResource.fromMap(
-              map['databasesWrites'],
-            )
-          : null,
-      databasesReads: map['databasesReads'] != null
-          ? AdditionalResource.fromMap(
-              map['databasesReads'],
-            )
-          : null,
-      embeddingsNomicTokens: map['embeddingsNomicTokens'] != null
-          ? AdditionalResource.fromMap(
-              map['embeddingsNomicTokens'],
-            )
-          : null,
-      embeddingsMinilmTokens: map['embeddingsMinilmTokens'] != null
-          ? AdditionalResource.fromMap(
-              map['embeddingsMinilmTokens'],
-            )
-          : null,
-      dedicatedDbStorage: map['dedicatedDbStorage'] != null
-          ? AdditionalResource.fromMap(
-              map['dedicatedDbStorage'],
-            )
-          : null,
-      dedicatedDbBandwidth: map['dedicatedDbBandwidth'] != null
-          ? AdditionalResource.fromMap(
-              map['dedicatedDbBandwidth'],
-            )
-          : null,
-      dedicatedDbReplica: map['dedicatedDbReplica'] != null
-          ? AdditionalResource.fromMap(
-              map['dedicatedDbReplica'],
-            )
-          : null,
-      dedicatedDbCrossRegionReplica: map['dedicatedDbCrossRegionReplica'] != null
-          ? AdditionalResource.fromMap(
-              map['dedicatedDbCrossRegionReplica'],
-            )
-          : null,
-      dedicatedDbPitr: map['dedicatedDbPitr'] != null
-          ? AdditionalResource.fromMap(
-              map['dedicatedDbPitr'],
-            )
-          : null,
-      dedicatedDbExtensions: map['dedicatedDbExtensions'] != null
-          ? AdditionalResource.fromMap(
-              map['dedicatedDbExtensions'],
-            )
-          : null,
     );
   }
 
@@ -241,19 +124,6 @@ class UsageBillingPlan implements Model {
       "GBHours": GBHours?.toMap(),
       "imageTransformations": imageTransformations?.toMap(),
       "credits": credits?.toMap(),
-      "analyticsEvents": analyticsEvents?.toMap(),
-      "reviewCredits": reviewCredits?.toMap(),
-      "screenshotsGenerated": screenshotsGenerated?.toMap(),
-      "databasesWrites": databasesWrites?.toMap(),
-      "databasesReads": databasesReads?.toMap(),
-      "embeddingsNomicTokens": embeddingsNomicTokens?.toMap(),
-      "embeddingsMinilmTokens": embeddingsMinilmTokens?.toMap(),
-      "dedicatedDbStorage": dedicatedDbStorage?.toMap(),
-      "dedicatedDbBandwidth": dedicatedDbBandwidth?.toMap(),
-      "dedicatedDbReplica": dedicatedDbReplica?.toMap(),
-      "dedicatedDbCrossRegionReplica": dedicatedDbCrossRegionReplica?.toMap(),
-      "dedicatedDbPitr": dedicatedDbPitr?.toMap(),
-      "dedicatedDbExtensions": dedicatedDbExtensions?.toMap(),
     };
   }
 }

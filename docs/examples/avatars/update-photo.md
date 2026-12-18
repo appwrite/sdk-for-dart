@@ -11,6 +11,5 @@ Avatars avatars = Avatars(client);
 
 models.Account result = await avatars.updatePhoto(
     file: InputFile(path: './path-to-files/image.jpg', filename: 'image.jpg'),
-    userId: '<USER_ID>', // (optional)
 );
 ```

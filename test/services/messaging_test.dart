@@ -31,23 +31,6 @@ class MockClient extends Mock implements Client {
   }
 
   @override
-  Stream<StreamEvent> stream(
-    HttpMethod? method, {
-    String? path = '',
-    Map<String, String>? headers = const {},
-    Map<String, dynamic>? params = const {},
-  }) {
-    return super.noSuchMethod(
-      Invocation.method(#stream, [method], {
-        #path: path,
-        #headers: headers,
-        #params: params,
-      }),
-      returnValue: Stream<StreamEvent>.empty(),
-    );
-  }
-
-  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -312,7 +295,6 @@ void main() {
         critical: false,
         priority: enums.MessagePriority.normal,
         channelId: "<CHANNEL_ID>",
-        mutableContent: false,
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -344,7 +326,6 @@ void main() {
         "critical": false,
         "priority": enums.MessagePriority.normal.value,
         "channelId": "<CHANNEL_ID>",
-        "mutableContent": false,
       });
       expect(response, isA<models.Message>());
     });
@@ -394,7 +375,6 @@ void main() {
         critical: false,
         priority: enums.MessagePriority.normal,
         channelId: "<CHANNEL_ID>",
-        mutableContent: false,
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -425,7 +405,6 @@ void main() {
         "critical": false,
         "priority": enums.MessagePriority.normal.value,
         "channelId": "<CHANNEL_ID>",
-        "mutableContent": false,
       });
       expect(response, isA<models.Message>());
     });
@@ -2380,101 +2359,6 @@ void main() {
         "customerId": "<CUSTOMER_ID>",
         "apiKey": "<API_KEY>",
         "from": "<FROM>",
-      });
-      expect(response, isA<models.Provider>());
-    });
-
-    test('test method createTelnyxProvider()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "5e5ea5c16897e",
-        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
-        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
-        'name': "Mailgun",
-        'provider': "mailgun",
-        'enabled': true,
-        'type': "sms",
-        'credentials': <String, dynamic>{},
-      };
-
-      when(
-        client.call(
-          HttpMethod.post,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await messaging.createTelnyxProvider(
-        providerId: "<PROVIDER_ID>",
-        name: "<NAME>",
-        from: "+12065550100",
-        apiKey: "<API_KEY>",
-        enabled: false,
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.post,
-          path: "/messaging/providers/telnyx",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "providerId": "<PROVIDER_ID>",
-        "name": "<NAME>",
-        "from": "+12065550100",
-        "apiKey": "<API_KEY>",
-        "enabled": false,
-      });
-      expect(response, isA<models.Provider>());
-    });
-
-    test('test method updateTelnyxProvider()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "5e5ea5c16897e",
-        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
-        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
-        'name': "Mailgun",
-        'provider': "mailgun",
-        'enabled': true,
-        'type': "sms",
-        'credentials': <String, dynamic>{},
-      };
-
-      when(
-        client.call(
-          HttpMethod.patch,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await messaging.updateTelnyxProvider(
-        providerId: "<PROVIDER_ID>",
-        name: "<NAME>",
-        enabled: false,
-        apiKey: "<API_KEY>",
-        from: "+12065550100",
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.patch,
-          path: "/messaging/providers/telnyx/%3CPROVIDER_ID%3E",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "name": "<NAME>",
-        "enabled": false,
-        "apiKey": "<API_KEY>",
-        "from": "+12065550100",
       });
       expect(response, isA<models.Provider>());
     });

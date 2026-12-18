@@ -64,10 +64,6 @@ class Functions extends Service {
     int? deploymentRetention,
     int? interval,
     String? description,
-    bool? providerComments,
-    bool? providerDeployments,
-    bool? providerStatuses,
-    String? framework,
   }) async {
     final String apiPath = '/functions';
 
@@ -100,11 +96,6 @@ class Functions extends Service {
         'deploymentRetention': deploymentRetention,
       if (interval != null) 'interval': interval,
       if (description != null) 'description': description,
-      if (providerComments != null) 'providerComments': providerComments,
-      if (providerDeployments != null)
-        'providerDeployments': providerDeployments,
-      if (providerStatuses != null) 'providerStatuses': providerStatuses,
-      if (framework != null) 'framework': framework,
     };
 
     final Map<String, String> apiHeaders = {
@@ -123,44 +114,14 @@ class Functions extends Service {
     return models.Func.fromMap(res.data);
   }
 
-  /// List the web frameworks functions can run on this server, such as Express,
-  /// with the runtimes each one supports.
-  Future<models.FunctionFrameworkList> listFrameworks({
-    List<String>? queries,
-    bool? total,
-  }) async {
-    final String apiPath = '/functions/frameworks';
-
-    final Map<String, dynamic> apiParams = {
-      if (queries != null) 'queries': queries,
-      if (total != null) 'total': total,
-    };
-
-    final Map<String, String> apiHeaders = {
-      'X-Appwrite-Project': client.config['project'] ?? '',
-      'accept': 'application/json',
-    };
-
-    final res = await client.call(
-      HttpMethod.get,
-      path: apiPath,
-      params: apiParams,
-      headers: apiHeaders,
-    );
-
-    return models.FunctionFrameworkList.fromMap(res.data);
-  }
-
   /// Get a list of all runtimes that are currently active on your instance.
   Future<models.RuntimeList> listRuntimes({
     bool? total,
-    List<String>? queries,
   }) async {
     final String apiPath = '/functions/runtimes';
 
     final Map<String, dynamic> apiParams = {
       if (total != null) 'total': total,
-      if (queries != null) 'queries': queries,
     };
 
     final Map<String, String> apiHeaders = {
@@ -263,10 +224,6 @@ class Functions extends Service {
     int? deploymentRetention,
     int? interval,
     String? description,
-    bool? providerComments,
-    bool? providerDeployments,
-    bool? providerStatuses,
-    String? framework,
     bool? emailEnabled,
   }) async {
     if (functionId.isEmpty) {
@@ -308,11 +265,6 @@ class Functions extends Service {
         'deploymentRetention': deploymentRetention,
       if (interval != null) 'interval': interval,
       if (description != null) 'description': description,
-      if (providerComments != null) 'providerComments': providerComments,
-      if (providerDeployments != null)
-        'providerDeployments': providerDeployments,
-      if (providerStatuses != null) 'providerStatuses': providerStatuses,
-      if (framework != null) 'framework': framework,
       if (emailEnabled != null) 'emailEnabled': emailEnabled,
     };
 
@@ -446,9 +398,9 @@ class Functions extends Service {
   /// version of your code function. To execute your newly uploaded code, you'll
   /// need to update the function's deployment to use your new deployment UID.
   ///
-  /// This endpoint accepts a tar or tar.gz file containing your code. Make sure
-  /// to include any dependencies your code has within the archive. You can learn
-  /// more about code packaging in the [Appwrite Cloud Functions
+  /// This endpoint accepts a tar.gz file compressed with your code. Make sure to
+  /// include any dependencies your code has within the compressed file. You can
+  /// learn more about code packaging in the [Appwrite Cloud Functions
   /// tutorial](https://appwrite.io/docs/functions).
   ///
   /// Use the "command" param to set the entrypoint used to execute your code.

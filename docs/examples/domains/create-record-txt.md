@@ -12,8 +12,8 @@ Domains domains = Domains(client);
 models.DnsRecord result = await domains.createRecordTXT(
     domainId: '<DOMAIN_ID>',
     name: '',
+    ttl: 1,
     value: '<VALUE>', // (optional)
-    ttl: 1, // (optional)
     comment: '<COMMENT>', // (optional)
 );
 ```

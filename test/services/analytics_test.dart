@@ -31,23 +31,6 @@ class MockClient extends Mock implements Client {
   }
 
   @override
-  Stream<StreamEvent> stream(
-    HttpMethod? method, {
-    String? path = '',
-    Map<String, String>? headers = const {},
-    Map<String, dynamic>? params = const {},
-  }) {
-    return super.noSuchMethod(
-      Invocation.method(#stream, [method], {
-        #path: path,
-        #headers: headers,
-        #params: params,
-      }),
-      returnValue: Stream<StreamEvent>.empty(),
-    );
-  }
-
-  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -552,223 +535,10 @@ void main() {
       });
     });
 
-    test('test method listGoals()', () async {
-      final Map<String, dynamic> data = {
-        'total': 5,
-        'goals': [],
-      };
-
-      when(
-        client.call(
-          HttpMethod.get,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await analytics.listGoals(
-        propertyId: "<PROPERTY_ID>",
-        queries: [],
-        search: "<SEARCH>",
-        total: false,
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.get,
-          path: "/analytics/properties/%3CPROPERTY_ID%3E/goals",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "queries": isA<List>(),
-        "search": "<SEARCH>",
-        "total": false,
-      });
-      expect(response, isA<models.AnalyticsGoalList>());
-    });
-
-    test('test method createGoal()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "5e5ea5c16897e",
-        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
-        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
-        'propertyId': "5e5ea5c16897e",
-        'name': "Signed up",
-        'type': "event",
-        'eventName': "signup",
-        'pagePath': "/pricing",
-        'queries': [],
-      };
-
-      when(
-        client.call(
-          HttpMethod.post,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await analytics.createGoal(
-        propertyId: "<PROPERTY_ID>",
-        goalId: "<GOAL_ID>",
-        name: "<NAME>",
-        type: enums.AnalyticsGoalType.event,
-        eventName: "<EVENT_NAME>",
-        pagePath: "<PAGE_PATH>",
-        queries: [],
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.post,
-          path: "/analytics/properties/%3CPROPERTY_ID%3E/goals",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "goalId": "<GOAL_ID>",
-        "name": "<NAME>",
-        "type": enums.AnalyticsGoalType.event.value,
-        "eventName": "<EVENT_NAME>",
-        "pagePath": "<PAGE_PATH>",
-        "queries": isA<List>(),
-      });
-      expect(response, isA<models.AnalyticsGoal>());
-    });
-
-    test('test method getGoal()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "5e5ea5c16897e",
-        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
-        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
-        'propertyId': "5e5ea5c16897e",
-        'name': "Signed up",
-        'type': "event",
-        'eventName': "signup",
-        'pagePath': "/pricing",
-        'queries': [],
-      };
-
-      when(
-        client.call(
-          HttpMethod.get,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await analytics.getGoal(
-        propertyId: "<PROPERTY_ID>",
-        goalId: "<GOAL_ID>",
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.get,
-          path: "/analytics/properties/%3CPROPERTY_ID%3E/goals/%3CGOAL_ID%3E",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, isEmpty);
-      expect(response, isA<models.AnalyticsGoal>());
-    });
-
-    test('test method updateGoal()', () async {
-      final Map<String, dynamic> data = {
-        '\$id': "5e5ea5c16897e",
-        '\$createdAt': "2020-10-15T06:38:00.000+00:00",
-        '\$updatedAt': "2020-10-15T06:38:00.000+00:00",
-        'propertyId': "5e5ea5c16897e",
-        'name': "Signed up",
-        'type': "event",
-        'eventName': "signup",
-        'pagePath': "/pricing",
-        'queries': [],
-      };
-
-      when(
-        client.call(
-          HttpMethod.patch,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await analytics.updateGoal(
-        propertyId: "<PROPERTY_ID>",
-        goalId: "<GOAL_ID>",
-        name: "<NAME>",
-        type: enums.AnalyticsGoalType.event,
-        eventName: "<EVENT_NAME>",
-        pagePath: "<PAGE_PATH>",
-        queries: [],
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.patch,
-          path: "/analytics/properties/%3CPROPERTY_ID%3E/goals/%3CGOAL_ID%3E",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, {
-        "name": "<NAME>",
-        "type": enums.AnalyticsGoalType.event.value,
-        "eventName": "<EVENT_NAME>",
-        "pagePath": "<PAGE_PATH>",
-        "queries": isA<List>(),
-      });
-      expect(response, isA<models.AnalyticsGoal>());
-    });
-
-    test('test method deleteGoal()', () async {
-      final data = '';
-
-      when(
-        client.call(
-          HttpMethod.delete,
-          path: anyNamed('path'),
-          headers: anyNamed('headers'),
-          params: anyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).thenAnswer((_) async => Response(data: data));
-
-      final response = await analytics.deleteGoal(
-        propertyId: "<PROPERTY_ID>",
-        goalId: "<GOAL_ID>",
-      );
-      final Map<String, dynamic> params = verify(
-        client.call(
-          HttpMethod.delete,
-          path: "/analytics/properties/%3CPROPERTY_ID%3E/goals/%3CGOAL_ID%3E",
-          headers: anyNamed('headers'),
-          params: captureAnyNamed('params'),
-          responseType: anyNamed('responseType'),
-        ),
-      ).captured.single;
-      expect(params, isEmpty);
-    });
-
     test('test method listMetrics()', () async {
       final Map<String, dynamic> data = {
         'total': 30,
         'metrics': [],
-        'startAt': "2020-10-15T06:38:00.000+00:00",
-        'endAt': "2020-10-15T06:38:00.000+00:00",
       };
 
       when(
@@ -787,7 +557,6 @@ void main() {
         interval: enums.AnalyticsInterval.oneHour,
         dimensions: [enums.AnalyticsDimension.country],
         propKey: "<PROP_KEY>",
-        goalId: "<GOAL_ID>",
         dateRange: "<DATE_RANGE>",
         startAt: "2020-10-15T06:38:00.000+00:00",
         endAt: "2020-10-15T06:38:00.000+00:00",
@@ -808,7 +577,6 @@ void main() {
         "interval": enums.AnalyticsInterval.oneHour.value,
         "dimensions": isA<List>(),
         "propKey": "<PROP_KEY>",
-        "goalId": "<GOAL_ID>",
         "dateRange": "<DATE_RANGE>",
         "startAt": "2020-10-15T06:38:00.000+00:00",
         "endAt": "2020-10-15T06:38:00.000+00:00",

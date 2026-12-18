@@ -8,10 +8,6 @@ void main() {
         baa: true,
         premiumGeoDB: true,
         premiumGeoDBOrg: true,
-        sso: true,
-        ssoOrg: true,
-        backup_recovery: true,
-        ldap: true,
       );
 
       final map = model.toMap();
@@ -20,10 +16,6 @@ void main() {
       expect(result.baa, true);
       expect(result.premiumGeoDB, true);
       expect(result.premiumGeoDBOrg, true);
-      expect(result.sso, true);
-      expect(result.ssoOrg, true);
-      expect(result.backup_recovery, true);
-      expect(result.ldap, true);
     });
   });
 }

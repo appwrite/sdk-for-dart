@@ -30,7 +30,6 @@ void main() {
         userId: "5e5ea5c16897e",
         installationScopes: [],
         installationRedirectUrl: "https://example.com/setup",
-        installs: 12,
         secrets: [],
       );
 
@@ -62,7 +61,6 @@ void main() {
       expect(result.userId, "5e5ea5c16897e");
       expect(result.installationScopes, []);
       expect(result.installationRedirectUrl, "https://example.com/setup");
-      expect(result.installs, 12);
       expect(result.secrets, []);
     });
   });

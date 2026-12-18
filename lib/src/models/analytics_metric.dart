@@ -23,12 +23,6 @@ class AnalyticsMetric implements Model {
   /// Unique identified users in the requested range. Anonymous events are not counted. Null on entry and exit page breakdown rows.
   final int? users;
 
-  /// Time of the earliest event with this row&#039;s value in the requested range, in ISO 8601. Set on breakdown rows read from events; null otherwise, including the entry and exit page breakdowns. With `dimensions[]=props` and `propKey=appVersion`, this is when each app version was first seen.
-  final String? firstSeen;
-
-  /// Time of the latest event with this row&#039;s value in the requested range, in ISO 8601. Null wherever `firstSeen` is.
-  final String? lastSeen;
-
   /// Total sessions with activity in the requested range. Only the flat aggregate computes it; null on breakdown and time-series rows.
   final int? visits;
 
@@ -47,18 +41,6 @@ class AnalyticsMetric implements Model {
   /// Average engaged time per session in seconds, counting only foreground time. Sessions that reported no engagement are excluded. Only the flat aggregate computes it; null on breakdown and time-series rows.
   final double? engagementTime;
 
-  /// Goal ID on a `goal` breakdown row, whose `value` is the goal name; null otherwise.
-  final String? goalId;
-
-  /// Unique visitors who completed the goal passed as `goalId`. Null when no goal was passed.
-  final int? conversions;
-
-  /// Times the goal passed as `goalId` was completed. Null when no goal was passed.
-  final int? conversionEvents;
-
-  /// Converting visitors as a percentage of the row&#039;s visitors. Null when no goal was passed.
-  final double? conversionRate;
-
   AnalyticsMetric({
     this.value,
     this.date,
@@ -67,18 +49,12 @@ class AnalyticsMetric implements Model {
     this.pageviews,
     required this.events,
     this.users,
-    this.firstSeen,
-    this.lastSeen,
     this.visits,
     this.bounceRate,
     this.visitDuration,
     this.viewsPerVisit,
     this.scrollDepth,
     this.engagementTime,
-    this.goalId,
-    this.conversions,
-    this.conversionEvents,
-    this.conversionRate,
   });
   factory AnalyticsMetric.fromMap(
     Map<String, dynamic> map,
@@ -98,18 +74,12 @@ class AnalyticsMetric implements Model {
       pageviews: map['pageviews'],
       events: map['events'],
       users: map['users'],
-      firstSeen: map['firstSeen']?.toString(),
-      lastSeen: map['lastSeen']?.toString(),
       visits: map['visits'],
       bounceRate: map['bounceRate']?.toDouble(),
       visitDuration: map['visitDuration']?.toDouble(),
       viewsPerVisit: map['viewsPerVisit']?.toDouble(),
       scrollDepth: map['scrollDepth']?.toDouble(),
       engagementTime: map['engagementTime']?.toDouble(),
-      goalId: map['goalId']?.toString(),
-      conversions: map['conversions'],
-      conversionEvents: map['conversionEvents'],
-      conversionRate: map['conversionRate']?.toDouble(),
     );
   }
 
@@ -123,18 +93,12 @@ class AnalyticsMetric implements Model {
       "pageviews": pageviews,
       "events": events,
       "users": users,
-      "firstSeen": firstSeen,
-      "lastSeen": lastSeen,
       "visits": visits,
       "bounceRate": bounceRate,
       "visitDuration": visitDuration,
       "viewsPerVisit": viewsPerVisit,
       "scrollDepth": scrollDepth,
       "engagementTime": engagementTime,
-      "goalId": goalId,
-      "conversions": conversions,
-      "conversionEvents": conversionEvents,
-      "conversionRate": conversionRate,
     };
   }
 }

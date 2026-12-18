@@ -74,12 +74,6 @@ class Account implements Model {
   /// ID of the original actor performing the impersonation. Present only when the current request is impersonating another user. Internal audit logs attribute the action to this user, while the impersonated target is recorded only in internal audit payload data.
   final String? impersonatorUserId;
 
-  /// Default Payment method
-  final String? paymentMethod;
-
-  /// Payment methods
-  final List<PaymentMethod>? paymentMethods;
-
   Account({
     required this.$id,
     required this.$createdAt,
@@ -105,8 +99,6 @@ class Account implements Model {
     required this.accessedAt,
     this.impersonator,
     this.impersonatorUserId,
-    this.paymentMethod,
-    this.paymentMethods,
   });
   factory Account.fromMap(
     Map<String, dynamic> map,
@@ -159,12 +151,6 @@ class Account implements Model {
       accessedAt: map['accessedAt'].toString(),
       impersonator: map['impersonator'],
       impersonatorUserId: map['impersonatorUserId']?.toString(),
-      paymentMethod: map['paymentMethod']?.toString(),
-      paymentMethods: map['paymentMethods'] != null
-          ? List<PaymentMethod>.from(
-              map['paymentMethods'].map((p) => PaymentMethod.fromMap(p)),
-            )
-          : null,
     );
   }
 
@@ -195,8 +181,6 @@ class Account implements Model {
       "accessedAt": accessedAt,
       "impersonator": impersonator,
       "impersonatorUserId": impersonatorUserId,
-      "paymentMethod": paymentMethod,
-      "paymentMethods": paymentMethods?.map((p) => p.toMap()).toList(),
     };
   }
 }

@@ -13,10 +13,10 @@ models.DnsRecord result = await domains.createRecordSRV(
     domainId: '<DOMAIN_ID>',
     name: '',
     value: '<VALUE>',
-    ttl: 1, // (optional)
-    priority: 0, // (optional)
-    weight: 0, // (optional)
-    port: 0, // (optional)
+    ttl: 1,
+    priority: 0,
+    weight: 0,
+    port: 0,
     comment: '<COMMENT>', // (optional)
 );
 ```

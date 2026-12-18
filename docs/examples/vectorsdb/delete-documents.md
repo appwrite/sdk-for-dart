@@ -11,9 +11,7 @@ VectorsDB vectorsDB = VectorsDB(client);
 await vectorsDB.deleteDocuments(
     databaseId: '<DATABASE_ID>',
     collectionId: '<COLLECTION_ID>',
-    queries: [
-        Query.equal('\$id', '<DOCUMENT_ID>'),
-    ], // (optional)
+    queries: ["{\"method\":\"equal\", \"attribute\":\"\$id\", \"values\":[\"<DOCUMENT_ID>\"]}"], // (optional)
     transactionId: '<TRANSACTION_ID>', // (optional)
 );
 ```

@@ -26,8 +26,7 @@ enum AnalyticsDimension {
   botCategory(value: "botCategory"),
   userId(value: "userId"),
   eventName(value: "eventName"),
-  props(value: "props"),
-  goal(value: "goal");
+  props(value: "props");
 
   const AnalyticsDimension({required this.value});
 

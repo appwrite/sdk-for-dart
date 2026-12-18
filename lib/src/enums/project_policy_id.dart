@@ -20,8 +20,7 @@ enum ProjectPolicyId {
   denyCorporateEmail(value: "deny-corporate-email"),
   denyRealtimeGuests(value: "deny-realtime-guests"),
   passkey(value: "passkey"),
-  accountDevices(value: "account-devices"),
-  aiData(value: "ai-data");
+  accountDevices(value: "account-devices");
 
   const ProjectPolicyId({required this.value});
 

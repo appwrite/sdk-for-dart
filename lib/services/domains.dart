@@ -36,16 +36,6 @@ class Domains extends Service {
   /// Create a new domain. Before creating a domain, you need to ensure that your
   /// DNS provider is properly configured. After creating the domain, you can use
   /// the verification endpoint to check if the domain is ready to be used.
-  ///
-  /// If another organization already holds the domain, prove that you control
-  /// its DNS by adding the TXT record at `_appwrite.<domain>` the
-  /// `domain_claim_required` error names, then create the domain again: it moves
-  /// to your organization, and the other organization's domain and its DNS
-  /// records are deleted. Its value names your organization and the generation
-  /// of it the claim is for, so a record left behind by a deleted organization
-  /// claims nothing; remove the record once the domain has moved. A domain
-  /// registered through Appwrite by another organization cannot be claimed this
-  /// way.
   Future<models.Domain> create({
     required String teamId,
     required String domain,
@@ -690,77 +680,6 @@ class Domains extends Service {
     return models.DnsRecordsList.fromMap(res.data);
   }
 
-  /// Get whether the registrant's contact details are hidden in the public WHOIS
-  /// record of a domain registered with Appwrite.
-  Future<models.DomainPrivacy> getPrivacy({
-    required String domainId,
-  }) async {
-    if (domainId.isEmpty) {
-      throw AppwriteException(
-        'Missing required parameter: "domainId"',
-      );
-    }
-
-    final String apiPath = '/domains/{domainId}/privacy'.replaceAll(
-      '{domainId}',
-      _encodePath(domainId),
-    );
-
-    final Map<String, dynamic> apiParams = {};
-
-    final Map<String, String> apiHeaders = {
-      'X-Appwrite-Project': client.config['project'] ?? '',
-      'accept': 'application/json',
-    };
-
-    final res = await client.call(
-      HttpMethod.get,
-      path: apiPath,
-      params: apiParams,
-      headers: apiHeaders,
-    );
-
-    return models.DomainPrivacy.fromMap(res.data);
-  }
-
-  /// Hide or show the registrant's contact details in the public WHOIS record of
-  /// a domain registered with Appwrite. New domains have privacy enabled
-  /// wherever their extension supports it.
-  Future<models.DomainPrivacy> updatePrivacy({
-    required String domainId,
-    required bool enabled,
-  }) async {
-    if (domainId.isEmpty) {
-      throw AppwriteException(
-        'Missing required parameter: "domainId"',
-      );
-    }
-
-    final String apiPath = '/domains/{domainId}/privacy'.replaceAll(
-      '{domainId}',
-      _encodePath(domainId),
-    );
-
-    final Map<String, dynamic> apiParams = {
-      'enabled': enabled,
-    };
-
-    final Map<String, String> apiHeaders = {
-      'X-Appwrite-Project': client.config['project'] ?? '',
-      'content-type': 'application/json',
-      'accept': 'application/json',
-    };
-
-    final res = await client.call(
-      HttpMethod.patch,
-      path: apiPath,
-      params: apiParams,
-      headers: apiHeaders,
-    );
-
-    return models.DomainPrivacy.fromMap(res.data);
-  }
-
   /// List DNS records for a given domain. You can use this endpoint to list all
   /// the DNS records
   /// associated with your domain.
@@ -807,7 +726,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -824,7 +743,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -854,7 +773,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -882,7 +801,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -910,7 +829,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -927,7 +846,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -957,7 +876,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -985,7 +904,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1014,7 +933,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1031,7 +950,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1064,7 +983,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1092,7 +1011,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1120,7 +1039,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1137,7 +1056,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1167,7 +1086,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1195,7 +1114,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1226,7 +1145,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1243,7 +1162,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1269,7 +1188,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1297,7 +1216,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1324,7 +1243,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1341,7 +1260,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1371,7 +1290,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1399,7 +1318,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1430,8 +1349,8 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
-    int? priority,
+    required int ttl,
+    required int priority,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1448,8 +1367,8 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
-      if (priority != null) 'priority': priority,
+      'ttl': ttl,
+      'priority': priority,
       if (comment != null) 'comment': comment,
     };
 
@@ -1475,8 +1394,8 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
-    int? priority,
+    required int ttl,
+    required int priority,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1504,8 +1423,8 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
-      if (priority != null) 'priority': priority,
+      'ttl': ttl,
+      'priority': priority,
       if (comment != null) 'comment': comment,
     };
 
@@ -1533,7 +1452,7 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1550,7 +1469,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1582,7 +1501,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1610,7 +1529,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1639,10 +1558,10 @@ class Domains extends Service {
     required String domainId,
     required String name,
     required String value,
-    int? ttl,
-    int? priority,
-    int? weight,
-    int? port,
+    required int ttl,
+    required int priority,
+    required int weight,
+    required int port,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1659,10 +1578,10 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
-      if (priority != null) 'priority': priority,
-      if (weight != null) 'weight': weight,
-      if (port != null) 'port': port,
+      'ttl': ttl,
+      'priority': priority,
+      'weight': weight,
+      'port': port,
       if (comment != null) 'comment': comment,
     };
 
@@ -1682,18 +1601,29 @@ class Domains extends Service {
     return models.DnsRecord.fromMap(res.data);
   }
 
-  /// Update an existing SRV record for the given domain. Provide the service
-  /// name and target hostname. If omitted, TTL defaults to 3600 seconds.
-  /// Priority, weight and port each default to 0.
+  /// Update an existing SRV record for the given domain.
+  ///
+  /// Required parameters:
+  /// - domainId: Domain unique ID
+  /// - recordId: DNS record unique ID
+  /// - name: Record name (service name)
+  /// - value: Target hostname for this SRV record
+  /// - ttl: Time to live, in seconds
+  /// - priority: Record priority
+  /// - weight: Record weight
+  /// - port: Port number for the service
+  ///
+  /// Optional parameters:
+  /// - comment: A comment for this record
   Future<models.DnsRecord> updateRecordSRV({
     required String domainId,
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
-    int? priority,
-    int? weight,
-    int? port,
+    required int ttl,
+    required int priority,
+    required int weight,
+    required int port,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1721,10 +1651,10 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
-      if (priority != null) 'priority': priority,
-      if (weight != null) 'weight': weight,
-      if (port != null) 'port': port,
+      'ttl': ttl,
+      'priority': priority,
+      'weight': weight,
+      'port': port,
       if (comment != null) 'comment': comment,
     };
 
@@ -1750,8 +1680,8 @@ class Domains extends Service {
   Future<models.DnsRecord> createRecordTXT({
     required String domainId,
     required String name,
+    required int ttl,
     String? value,
-    int? ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1768,7 +1698,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       if (value != null) 'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1799,7 +1729,7 @@ class Domains extends Service {
     required String recordId,
     required String name,
     required String value,
-    int? ttl,
+    required int ttl,
     String? comment,
   }) async {
     if (domainId.isEmpty) {
@@ -1827,7 +1757,7 @@ class Domains extends Service {
     final Map<String, dynamic> apiParams = {
       'name': name,
       'value': value,
-      if (ttl != null) 'ttl': ttl,
+      'ttl': ttl,
       if (comment != null) 'comment': comment,
     };
 
@@ -1936,44 +1866,6 @@ class Domains extends Service {
 
     final res = await client.call(
       HttpMethod.delete,
-      path: apiPath,
-      params: apiParams,
-      headers: apiHeaders,
-    );
-
-    return res.data;
-  }
-
-  /// Send the registrant verification email of a domain again. The registrant
-  /// has to open the link in it
-  /// by the domain's `registrantVerificationDeadline`, or the domain can be
-  /// suspended. An email can be
-  /// sent once every 15 minutes.
-  Future createRegistrantVerification({
-    required String domainId,
-  }) async {
-    if (domainId.isEmpty) {
-      throw AppwriteException(
-        'Missing required parameter: "domainId"',
-      );
-    }
-
-    final String apiPath =
-        '/domains/{domainId}/registrant/verification'.replaceAll(
-      '{domainId}',
-      _encodePath(domainId),
-    );
-
-    final Map<String, dynamic> apiParams = {};
-
-    final Map<String, String> apiHeaders = {
-      'X-Appwrite-Project': client.config['project'] ?? '',
-      'content-type': 'application/json',
-      'accept': 'application/json',
-    };
-
-    final res = await client.call(
-      HttpMethod.post,
       path: apiPath,
       params: apiParams,
       headers: apiHeaders,

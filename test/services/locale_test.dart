@@ -31,23 +31,6 @@ class MockClient extends Mock implements Client {
   }
 
   @override
-  Stream<StreamEvent> stream(
-    HttpMethod? method, {
-    String? path = '',
-    Map<String, String>? headers = const {},
-    Map<String, dynamic>? params = const {},
-  }) {
-    return super.noSuchMethod(
-      Invocation.method(#stream, [method], {
-        #path: path,
-        #headers: headers,
-        #params: params,
-      }),
-      returnValue: Stream<StreamEvent>.empty(),
-    );
-  }
-
-  @override
   Future<String?> webAuth(Uri? url) async {
     return super.noSuchMethod(
       Invocation.method(#webAuth, [url]),
@@ -143,7 +126,6 @@ void main() {
 
       final response = await locale.listCodes(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -156,7 +138,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.LocaleCodeList>());
     });
@@ -179,7 +160,6 @@ void main() {
 
       final response = await locale.listContinents(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -192,7 +172,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.ContinentList>());
     });
@@ -215,7 +194,6 @@ void main() {
 
       final response = await locale.listCountries(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -228,7 +206,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.CountryList>());
     });
@@ -251,7 +228,6 @@ void main() {
 
       final response = await locale.listCountriesEU(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -264,7 +240,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.CountryList>());
     });
@@ -287,7 +262,6 @@ void main() {
 
       final response = await locale.listCountriesPhones(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -300,7 +274,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.PhoneList>());
     });
@@ -323,7 +296,6 @@ void main() {
 
       final response = await locale.listCurrencies(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -336,7 +308,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.CurrencyList>());
     });
@@ -359,7 +330,6 @@ void main() {
 
       final response = await locale.listLanguages(
         total: false,
-        queries: [],
       );
       final Map<String, dynamic> params = verify(
         client.call(
@@ -372,7 +342,6 @@ void main() {
       ).captured.single;
       expect(params, {
         "total": false,
-        "queries": isA<List>(),
       });
       expect(response, isA<models.LanguageList>());
     });
