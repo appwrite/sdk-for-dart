@@ -47,6 +47,7 @@ part 'services/embeddings.dart';
 part 'services/functions.dart';
 part 'services/graphql.dart';
 part 'services/locale.dart';
+part 'services/logs.dart';
 part 'services/messaging.dart';
 part 'services/migrations.dart';
 part 'services/mongo.dart';
